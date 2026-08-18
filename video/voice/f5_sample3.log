@@ -1,0 +1,10 @@
+[18:04:05] rendering aligned F5 sample
+C:\Users\Davi\loom\video\voice\.venv-f5\lib\site-packages\google\api_core\_python_version_support.py:255: FutureWarning: You are using a Python version (3.10.6) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2026-10-04). Please upgrade to the latest Python version, or at least Python 3.11, to continue receiving updates for google.api_core past that date.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+vocab :  C:\Users\Davi\loom\video\voice\.venv-f5\lib\site-packages\f5_tts\infer\examples\vocab.txt
+Generating audio in 5 batches...
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|##        | 1/5 [00:18<01:14, 18.66s/it]100%|##########| 5/5 [00:18<00:00,  3.73s/it]
+WROTE C:\Users\Davi\loom\video\voice\out\START_f5.mp3
+DONE
+44.400000
+[18:04:38] sample done

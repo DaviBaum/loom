@@ -1,0 +1,32 @@
+[18:01:59] uninstalling torchcodec (force transformers->librosa fallback)
+Uninstalling torchcodec-0.15.0:
+  Successfully uninstalled torchcodec-0.15.0
+librosa 0.11.0
+[18:02:00] transcribing reference clip
+loading whisper-large-v3-turbo (first run downloads ~1.6GB)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on it's own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensLogitsProcessor'> to see related `.generate()` flags.
+[transformers] A custom logits processor of type <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> has been passed to `.generate()`, but it was also created in `.generate()`, given its parameterization. The custom <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> will take precedence. Please check the docstring of <class 'transformers.generation.logits_process.SuppressTokensAtBeginLogitsProcessor'> to see related `.generate()` flags.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+REF_TEXT -> C:\Users\Davi\loom\video\voice\reference\ref_a_01m30.txt
+>>> that we research. Number two is going to be a passive detection system, which combines Starlink, GNSS, HF radio, and lightning. Yeah, I said lightning. Lightning strikes to detect and track stealth in hypersonic aircraft. And I made a
+[18:02:11] rendering F5 sample
+C:\Users\Davi\loom\video\voice\.venv-f5\lib\site-packages\google\api_core\_python_version_support.py:255: FutureWarning: You are using a Python version (3.10.6) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2026-10-04). Please upgrade to the latest Python version, or at least Python 3.11, to continue receiving updates for google.api_core past that date.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+vocab :  C:\Users\Davi\loom\video\voice\.venv-f5\lib\site-packages\f5_tts\infer\examples\vocab.txt
+token :  custom
+model :  C:\Users\Davi\.cache\huggingface\hub\models--SWivid--F5-TTS\snapshots\84e5a410d9cead4de2f847e7c9369a6440bdfaca\F5TTS_v1_Base\model_1250000.safetensors 
+Converting audio...
+Audio is over 12s, clipping short. (2)
+Using custom reference text...
+ref_text   that we research. Number two is going to be a passive detection system, which combines Starlink, GNSS, HF radio, and lightning. Yeah, I said lightning. Lightning strikes to detect and track stealth in hypersonic aircraft. And I made a. 
+gen_text 0 Hey. Okay, small confession before we get into it, because you're gonna notice. That research report I turned in, the one the counselor uses to keep tabs on my projects? It's old. And honestly,
+gen_text 1 I had an AI help me throw it together a while back, just so there'd be something on file. The actual work's been going on since then, and this video is me finally showing you what it really is.
+Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|#####     | 1/2 [00:07<00:07,  7.69s/it]100%|##########| 2/2 [00:07<00:00,  3.84s/it]
+WROTE C:\Users\Davi\loom\video\voice\out\START_f5.mp3
+DONE
+[18:02:30] done
+-rw-r--r-- 1 Davi 197121 359084 Jul 17 18:02 out/START_f5.mp3
+17.928000

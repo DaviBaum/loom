@@ -1,0 +1,99 @@
+﻿{"ts":"2026-07-12T02:15:48Z","five_hour_pct":17.0,"five_hour_resets_at":"2026-07-12T05:59:59.812275+00:00","weekly_pct":22.0,"weekly_resets_at":"2026-07-12T17:59:59.812299+00:00","ok":true}
+{"ts":"2026-07-12T02:16:31Z","event":"DRILL-PAUSED","detail":"drill workflow stopped mid-stage-2 (simulated 97% threshold); resume_at 2026-07-12T02:18:31Z"}
+{"ts":"2026-07-12T02:19:18Z","five_hour_pct":18.0,"five_hour_resets_at":"2026-07-12T05:59:59.787013+00:00","weekly_pct":23.0,"weekly_resets_at":"2026-07-12T17:59:59.787032+00:00","ok":true}
+{"ts":"2026-07-12T02:23:35Z","event":"DRILL-PASSED","detail":"resume verified: stage1 returned from cache (no re-run, journal agent ab43921eb54039788 not restarted), interrupted stage2 re-ran fresh (a0fed79bdef9cb4f0), workflow completed 0 errors"}
+{"ts":"2026-07-12T02:41:06Z","five_hour_pct":35.0,"five_hour_resets_at":"2026-07-12T06:00:00.984966+00:00","weekly_pct":26.0,"weekly_resets_at":"2026-07-12T18:00:00.984992+00:00","ok":true}
+{"ts":"2026-07-12T02:44:15Z","five_hour_pct":36.0,"five_hour_resets_at":"2026-07-12T06:00:00.421523+00:00","weekly_pct":26.0,"weekly_resets_at":"2026-07-12T17:59:59.421546+00:00","ok":true}
+{"ts":"2026-07-12T02:44:15Z","event":"DEMO-TICK-1","detail":"live loop demonstration tick 1 of 3"}
+{"ts":"2026-07-12T02:47:21Z","five_hour_pct":42.0,"five_hour_resets_at":"2026-07-12T05:59:59.053793+00:00","weekly_pct":27.0,"weekly_resets_at":"2026-07-12T17:59:59.053819+00:00","ok":true}
+{"ts":"2026-07-12T02:47:21Z","event":"DEMO-TICK-2","detail":"live loop demonstration tick 2 of 3"}
+{"ts":"2026-07-12T02:50:12Z","five_hour_pct":43.0,"five_hour_resets_at":"2026-07-12T05:59:59.216443+00:00","weekly_pct":28.0,"weekly_resets_at":"2026-07-12T17:59:59.216464+00:00","ok":true}
+{"ts":"2026-07-12T02:50:12Z","event":"DEMO-TICK-3","detail":"live loop demonstration tick 3 of 3 - demo complete, reverting to adaptive cadence"}
+{"ts":"2026-07-12T03:06:16Z","five_hour_pct":53.0,"five_hour_resets_at":"2026-07-12T05:59:59.836445+00:00","weekly_pct":30.0,"weekly_resets_at":"2026-07-12T17:59:59.836475+00:00","ok":true}
+{"ts":"2026-07-12T03:23:19Z","five_hour_pct":60.0,"five_hour_resets_at":"2026-07-12T05:59:59.830505+00:00","weekly_pct":31.0,"weekly_resets_at":"2026-07-12T17:59:59.830525+00:00","ok":true}
+{"ts":"2026-07-12T03:39:18Z","five_hour_pct":65.0,"five_hour_resets_at":"2026-07-12T05:59:59.786510+00:00","weekly_pct":32.0,"weekly_resets_at":"2026-07-12T17:59:59.786531+00:00","ok":true}
+{"ts":"2026-07-12T03:55:11Z","five_hour_pct":72.0,"five_hour_resets_at":"2026-07-12T06:00:00.164587+00:00","weekly_pct":33.0,"weekly_resets_at":"2026-07-12T18:00:00.164610+00:00","ok":true}
+{"ts":"2026-07-12T04:06:10Z","five_hour_pct":77.0,"five_hour_resets_at":"2026-07-12T06:00:00.198503+00:00","weekly_pct":34.0,"weekly_resets_at":"2026-07-12T18:00:00.198530+00:00","ok":true}
+{"ts":"2026-07-12T04:17:11Z","five_hour_pct":79.0,"five_hour_resets_at":"2026-07-12T05:59:59.874547+00:00","weekly_pct":35.0,"weekly_resets_at":"2026-07-12T17:59:59.874566+00:00","ok":true}
+{"ts":"2026-07-12T04:28:10Z","five_hour_pct":84.0,"five_hour_resets_at":"2026-07-12T06:00:00.068886+00:00","weekly_pct":36.0,"weekly_resets_at":"2026-07-12T18:00:00.068911+00:00","ok":true}
+{"ts":"2026-07-12T04:39:08Z","five_hour_pct":87.0,"five_hour_resets_at":"2026-07-12T05:59:59.619539+00:00","weekly_pct":36.0,"weekly_resets_at":"2026-07-12T17:59:59.619557+00:00","ok":true}
+{"ts":"2026-07-12T04:50:09Z","five_hour_pct":90.0,"five_hour_resets_at":"2026-07-12T05:59:59.541865+00:00","weekly_pct":37.0,"weekly_resets_at":"2026-07-12T17:59:59.541890+00:00","ok":true}
+{"ts":"2026-07-12T04:55:07Z","five_hour_pct":91.0,"five_hour_resets_at":"2026-07-12T06:00:00.256825+00:00","weekly_pct":37.0,"weekly_resets_at":"2026-07-12T18:00:00.256844+00:00","ok":true}
+{"ts":"2026-07-12T05:00:10Z","five_hour_pct":92.0,"five_hour_resets_at":"2026-07-12T06:00:00.034043+00:00","weekly_pct":37.0,"weekly_resets_at":"2026-07-12T18:00:00.034072+00:00","ok":true}
+{"ts":"2026-07-12T05:05:13Z","five_hour_pct":95.0,"five_hour_resets_at":"2026-07-12T06:00:00.086680+00:00","weekly_pct":38.0,"weekly_resets_at":"2026-07-12T18:00:00.086702+00:00","ok":true}
+{"ts":"2026-07-12T05:05:42Z","event":"PAUSED","detail":"REAL pause: 95% at 0.6%/min, projected-99 trigger met; M0 workflow (wgy6uujkw) stopped, all completed agents cached in journal; resume_at 2026-07-12T06:02:00Z (window reset 06:00Z + 2min)"}
+{"ts":"2026-07-12T06:04:17Z","five_hour_pct":0.0,"five_hour_resets_at":null,"weekly_pct":38.0,"weekly_resets_at":"2026-07-12T17:59:59.700072+00:00","ok":true}
+{"ts":"2026-07-12T06:04:36Z","event":"RESUMED","detail":"window reset confirmed (0%); M0 workflow relaunched as wan7psqnl from run wf_bc526297-613 cache — design/judge/build/verify-r1/fix-r1 all cached, verify round in flight re-runs"}
+{"ts":"2026-07-12T06:21:15Z","five_hour_pct":9.0,"five_hour_resets_at":"2026-07-12T11:00:00.153069+00:00","weekly_pct":40.0,"weekly_resets_at":"2026-07-12T18:00:00.153096+00:00","ok":true}
+{"ts":"2026-07-12T06:37:16Z","five_hour_pct":12.0,"five_hour_resets_at":"2026-07-12T11:00:00.489521+00:00","weekly_pct":40.0,"weekly_resets_at":"2026-07-12T18:00:00.489545+00:00","ok":true}
+{"ts":"2026-07-12T06:53:18Z","five_hour_pct":19.0,"five_hour_resets_at":"2026-07-12T11:00:00.375303+00:00","weekly_pct":42.0,"weekly_resets_at":"2026-07-12T18:00:00.375321+00:00","ok":true}
+{"ts":"2026-07-12T06:57:37Z","event":"M0-GATE-GREEN","detail":"M0 complete: gateClean=true, 0 blocking after 3 adversarial rounds, 16 commits; M1 implementation launched as wh4jp36eh"}
+{"ts":"2026-07-12T07:14:10Z","five_hour_pct":24.0,"five_hour_resets_at":"2026-07-12T10:59:59.659331+00:00","weekly_pct":43.0,"weekly_resets_at":"2026-07-12T17:59:59.659353+00:00","ok":true}
+{"ts":"2026-07-12T07:29:38Z","five_hour_pct":29.0,"five_hour_resets_at":"2026-07-12T11:00:00.013659+00:00","weekly_pct":43.0,"weekly_resets_at":"2026-07-12T18:00:00.013682+00:00","ok":true}
+{"ts":"2026-07-12T07:45:10Z","five_hour_pct":39.0,"five_hour_resets_at":"2026-07-12T11:00:00.396078+00:00","weekly_pct":46.0,"weekly_resets_at":"2026-07-12T18:00:00.396099+00:00","ok":true}
+{"ts":"2026-07-12T08:01:12Z","five_hour_pct":46.0,"five_hour_resets_at":"2026-07-12T10:59:59.619846+00:00","weekly_pct":47.0,"weekly_resets_at":"2026-07-12T17:59:59.619868+00:00","ok":true}
+{"ts":"2026-07-12T08:17:13Z","five_hour_pct":53.0,"five_hour_resets_at":"2026-07-12T10:59:59.606256+00:00","weekly_pct":48.0,"weekly_resets_at":"2026-07-12T17:59:59.606276+00:00","ok":true}
+{"ts":"2026-07-12T08:33:38Z","five_hour_pct":58.0,"five_hour_resets_at":"2026-07-12T10:59:59.849772+00:00","weekly_pct":49.0,"weekly_resets_at":"2026-07-12T17:59:59.849796+00:00","ok":true}
+{"ts":"2026-07-12T08:49:09Z","five_hour_pct":61.0,"five_hour_resets_at":"2026-07-12T11:00:00.383199+00:00","weekly_pct":50.0,"weekly_resets_at":"2026-07-12T18:00:00.383227+00:00","ok":true}
+{"ts":"2026-07-12T08:59:38Z","five_hour_pct":64.0,"five_hour_resets_at":"2026-07-12T10:59:59.900290+00:00","weekly_pct":50.0,"weekly_resets_at":"2026-07-12T17:59:59.900342+00:00","ok":true}
+{"ts":"2026-07-12T09:10:11Z","five_hour_pct":66.0,"five_hour_resets_at":"2026-07-12T11:00:00.445013+00:00","weekly_pct":51.0,"weekly_resets_at":"2026-07-12T18:00:00.445033+00:00","ok":true}
+{"ts":"2026-07-12T09:21:07Z","five_hour_pct":67.0,"five_hour_resets_at":"2026-07-12T10:59:59.790533+00:00","weekly_pct":51.0,"weekly_resets_at":"2026-07-12T17:59:59.790559+00:00","ok":true}
+{"ts":"2026-07-12T09:32:14Z","five_hour_pct":69.0,"five_hour_resets_at":"2026-07-12T10:59:59.599154+00:00","weekly_pct":51.0,"weekly_resets_at":"2026-07-12T17:59:59.599174+00:00","ok":true}
+{"ts":"2026-07-12T09:43:09Z","five_hour_pct":77.0,"five_hour_resets_at":"2026-07-12T11:00:00.482055+00:00","weekly_pct":53.0,"weekly_resets_at":"2026-07-12T18:00:00.482075+00:00","ok":true}
+{"ts":"2026-07-12T09:48:08Z","five_hour_pct":79.0,"five_hour_resets_at":"2026-07-12T11:00:00.487924+00:00","weekly_pct":53.0,"weekly_resets_at":"2026-07-12T18:00:00.487946+00:00","ok":true}
+{"ts":"2026-07-12T09:53:06Z","five_hour_pct":80.0,"five_hour_resets_at":"2026-07-12T11:00:00.288012+00:00","weekly_pct":54.0,"weekly_resets_at":"2026-07-12T18:00:00.288038+00:00","ok":true}
+{"ts":"2026-07-12T09:58:24Z","event":"M1-GATE-GREEN","detail":"M1 complete: gateClean=true, 0 blocking, 125 tests, all six named gates; M2 (w8p8vqteu) + M3 design (wp6tk5vru) launched"}
+{"ts":"2026-07-12T09:58:24Z","five_hour_pct":83.0,"five_hour_resets_at":"2026-07-12T11:00:00.395289+00:00","weekly_pct":54.0,"weekly_resets_at":"2026-07-12T18:00:00.395310+00:00","ok":true}
+{"ts":"2026-07-12T10:03:06Z","five_hour_pct":85.0,"five_hour_resets_at":"2026-07-12T11:00:00.321227+00:00","weekly_pct":55.0,"weekly_resets_at":"2026-07-12T18:00:00.321248+00:00","ok":true}
+{"ts":"2026-07-12T10:08:06Z","five_hour_pct":86.0,"five_hour_resets_at":"2026-07-12T11:00:00.208538+00:00","weekly_pct":55.0,"weekly_resets_at":"2026-07-12T18:00:00.208558+00:00","ok":true}
+{"ts":"2026-07-12T10:13:08Z","five_hour_pct":90.0,"five_hour_resets_at":"2026-07-12T10:59:59.820586+00:00","weekly_pct":56.0,"weekly_resets_at":"2026-07-12T17:59:59.820612+00:00","ok":true}
+{"ts":"2026-07-12T10:18:06Z","five_hour_pct":100.0,"five_hour_resets_at":"2026-07-12T10:59:59.997827+00:00","weekly_pct":58.0,"weekly_resets_at":"2026-07-12T17:59:59.997849+00:00","ok":true}
+{"ts":"2026-07-12T15:55:51Z","event":"PAUSED","detail":"hard-limit pause: burn spiked 0.8->2.0 pct/min between 5-min ticks and clipped 100% before the tick; M2 stopped cleanly (debt agent mid-flight re-runs), M3 design failed at judge only (3 designs CACHED, judge re-runs); resume_at 11:02Z = 6:02am Chicago; zero completed work lost"}
+{"ts":"2026-07-12T15:57:27Z","five_hour_pct":3.0,"five_hour_resets_at":"2026-07-12T20:49:59.819217+00:00","weekly_pct":58.0,"weekly_resets_at":"2026-07-12T17:59:59.819238+00:00","ok":true}
+{"ts":"2026-07-12T15:57:54Z","event":"RESUMED","detail":"session was frozen by the hard-100 from ~10:20Z until ~15:56Z (no armed wakeup survived; Dave message revived) — ~5.5h idle, ZERO completed work lost; M2 resumed as wh8rd58s7, M3 design as wbrrwtzyo (3 designs cached, judge re-runs); protocol amended: fleet-aware pause 92% + no new fleet launches above 75%"}
+{"ts":"2026-07-12T16:13:58Z","five_hour_pct":11.0,"five_hour_resets_at":"2026-07-12T20:49:59.902353+00:00","weekly_pct":60.0,"weekly_resets_at":"2026-07-12T17:59:59.902373+00:00","ok":true}
+{"ts":"2026-07-12T16:14:28Z","five_hour_pct":12.0,"five_hour_resets_at":"2026-07-12T20:49:59.570400+00:00","weekly_pct":60.0,"weekly_resets_at":"2026-07-12T17:59:59.570424+00:00","ok":true}
+{"ts":"2026-07-12T16:29:59Z","five_hour_pct":18.0,"five_hour_resets_at":"2026-07-12T20:49:59.548225+00:00","weekly_pct":61.0,"weekly_resets_at":"2026-07-12T17:59:59.548256+00:00","ok":true}
+{"ts":"2026-07-12T16:35:28Z","event":"M3-DESIGN-DONE","detail":"3 blueprints synthesized, judge fixed fixture arithmetic defects, G-M3-GLB dissolved; M3 build queued on M2 gate; M4 design panel launched (w0rzqhbdc)"}
+{"ts":"2026-07-12T16:35:29Z","five_hour_pct":20.0,"five_hour_resets_at":"2026-07-12T20:50:00.314366+00:00","weekly_pct":61.0,"weekly_resets_at":"2026-07-12T18:00:00.314391+00:00","ok":true}
+{"ts":"2026-07-12T18:58:16Z","five_hour_pct":38.0,"five_hour_resets_at":"2026-07-12T20:50:00.446449+00:00","weekly_pct":2.0,"weekly_resets_at":"2026-07-19T18:00:00.446469+00:00","ok":true}
+{"ts":"2026-07-12T18:58:56Z","event":"RESUMED","detail":"Fable weekly cap hit ~16:45Z killed M2 builder + M4 design panel; weekly reset 18:00Z (now 2%); both resumed on Fable: M2=wg4z6h032 (debt cached), M4 design=wth06i6ma; watchdog now also tracks weekly_pct >= 90 as a pause trigger"}
+{"ts":"2026-07-12T19:15:21Z","five_hour_pct":49.0,"five_hour_resets_at":"2026-07-12T20:49:59.670004+00:00","weekly_pct":4.0,"weekly_resets_at":"2026-07-19T17:59:59.670027+00:00","ok":true}
+{"ts":"2026-07-12T19:31:17Z","five_hour_pct":68.0,"five_hour_resets_at":"2026-07-12T20:49:59.513377+00:00","weekly_pct":8.0,"weekly_resets_at":"2026-07-19T17:59:59.513400+00:00","ok":true}
+{"ts":"2026-07-12T19:37:20Z","event":"DAVE-PIVOT","detail":"Dave paused the production track (M2 mid-build, M4 design 3/4 done — both cached, resumable); DAVE SPRINT launched (wydpl7hdz): algorithm core in loom/dave reusing proven ceiling-core/io-kicad crates, architect -> 3 builders -> adversarial improve loop"}
+{"ts":"2026-07-12T19:48:11Z","five_hour_pct":74.0,"five_hour_resets_at":"2026-07-12T20:49:59.885459+00:00","weekly_pct":9.0,"weekly_resets_at":"2026-07-19T17:59:59.885492+00:00","ok":true}
+{"ts":"2026-07-12T19:53:10Z","five_hour_pct":75.0,"five_hour_resets_at":"2026-07-12T20:50:00.077777+00:00","weekly_pct":9.0,"weekly_resets_at":"2026-07-19T18:00:00.077796+00:00","ok":true}
+{"ts":"2026-07-12T19:58:14Z","five_hour_pct":77.0,"five_hour_resets_at":"2026-07-12T20:49:59.846231+00:00","weekly_pct":9.0,"weekly_resets_at":"2026-07-19T17:59:59.846251+00:00","ok":true}
+{"ts":"2026-07-12T20:03:11Z","five_hour_pct":78.0,"five_hour_resets_at":"2026-07-12T20:49:59.630729+00:00","weekly_pct":9.0,"weekly_resets_at":"2026-07-19T17:59:59.630751+00:00","ok":true}
+{"ts":"2026-07-12T20:08:15Z","five_hour_pct":82.0,"five_hour_resets_at":"2026-07-12T20:49:59.574678+00:00","weekly_pct":10.0,"weekly_resets_at":"2026-07-19T17:59:59.574701+00:00","ok":true}
+{"ts":"2026-07-12T20:12:11Z","five_hour_pct":84.0,"five_hour_resets_at":"2026-07-12T20:50:00.102657+00:00","weekly_pct":11.0,"weekly_resets_at":"2026-07-19T18:00:00.102691+00:00","ok":true}
+{"ts":"2026-07-12T20:16:10Z","five_hour_pct":86.0,"five_hour_resets_at":"2026-07-12T20:49:59.574804+00:00","weekly_pct":11.0,"weekly_resets_at":"2026-07-19T17:59:59.574827+00:00","ok":true}
+{"ts":"2026-07-12T20:20:12Z","five_hour_pct":92.0,"five_hour_resets_at":"2026-07-12T20:49:59.592609+00:00","weekly_pct":12.0,"weekly_resets_at":"2026-07-19T17:59:59.592631+00:00","ok":true}
+{"ts":"2026-07-12T20:20:34Z","event":"PAUSED","detail":"fleet-aware trigger at 92% (amended protocol working: 8% headroom vs the old 100% clip); DAVE SPRINT stopped cleanly, architect result cached, builders re-run after resume; resume_at 20:52Z = 15:52 local"}
+{"ts":"2026-07-12T20:54:21Z","five_hour_pct":0.0,"five_hour_resets_at":"2026-07-13T01:50:00.070249+00:00","weekly_pct":12.0,"weekly_resets_at":"2026-07-19T18:00:00.070266+00:00","ok":true}
+{"ts":"2026-07-12T20:54:50Z","event":"RESUMED","detail":"window reset (0%); DAVE SPRINT resumed as wap06hij1 from cache (architect cached, 3 builders re-running); next reset 01:50Z"}
+{"ts":"2026-07-12T21:11:29Z","five_hour_pct":11.0,"five_hour_resets_at":"2026-07-13T01:50:00.238240+00:00","weekly_pct":14.0,"weekly_resets_at":"2026-07-19T18:00:00.238261+00:00","ok":true}
+{"ts":"2026-07-12T21:27:20Z","five_hour_pct":24.0,"five_hour_resets_at":"2026-07-13T01:50:00.462869+00:00","weekly_pct":17.0,"weekly_resets_at":"2026-07-19T18:00:00.462893+00:00","ok":true}
+{"ts":"2026-07-12T21:43:23Z","five_hour_pct":31.0,"five_hour_resets_at":"2026-07-13T01:49:59.511189+00:00","weekly_pct":18.0,"weekly_resets_at":"2026-07-19T17:59:59.511221+00:00","ok":true}
+{"ts":"2026-07-12T21:59:20Z","five_hour_pct":34.0,"five_hour_resets_at":"2026-07-13T01:50:00.344470+00:00","weekly_pct":19.0,"weekly_resets_at":"2026-07-19T18:00:00.344488+00:00","ok":true}
+{"ts":"2026-07-12T23:10:34Z","event":"EXPANSION-LAUNCHED","detail":"sprint stopped at all-green baseline (2b8f62b); DAVE FULL-MATH EXPANSION launched (wqk23yz0l): items 1-11,14,15 in two build waves + adversarial audit loop; sprint improve-loop superseded"}
+{"ts":"2026-07-12T23:10:36Z","five_hour_pct":45.0,"five_hour_resets_at":"2026-07-13T01:49:59.809545+00:00","weekly_pct":21.0,"weekly_resets_at":"2026-07-19T17:59:59.809573+00:00","ok":true}
+{"ts":"2026-07-12T23:27:23Z","five_hour_pct":48.0,"five_hour_resets_at":"2026-07-13T01:50:00.112433+00:00","weekly_pct":22.0,"weekly_resets_at":"2026-07-19T18:00:00.112453+00:00","ok":true}
+{"ts":"2026-07-12T23:43:31Z","five_hour_pct":57.0,"five_hour_resets_at":"2026-07-13T01:49:59.989308+00:00","weekly_pct":23.0,"weekly_resets_at":"2026-07-19T17:59:59.989334+00:00","ok":true}
+{"ts":"2026-07-12T23:48:12Z","five_hour_pct":61.0,"five_hour_resets_at":"2026-07-13T01:50:00.380966+00:00","weekly_pct":24.0,"weekly_resets_at":"2026-07-19T18:00:00.380994+00:00","ok":true}
+{"ts":"2026-07-12T23:53:08Z","five_hour_pct":64.0,"five_hour_resets_at":"2026-07-13T01:50:00.456672+00:00","weekly_pct":25.0,"weekly_resets_at":"2026-07-19T18:00:00.456716+00:00","ok":true}
+{"ts":"2026-07-12T23:58:08Z","five_hour_pct":67.0,"five_hour_resets_at":"2026-07-13T01:49:59.725849+00:00","weekly_pct":25.0,"weekly_resets_at":"2026-07-19T17:59:59.725868+00:00","ok":true}
+{"ts":"2026-07-13T00:03:13Z","five_hour_pct":70.0,"five_hour_resets_at":"2026-07-13T01:50:00.038563+00:00","weekly_pct":26.0,"weekly_resets_at":"2026-07-19T18:00:00.038584+00:00","ok":true}
+{"ts":"2026-07-13T00:08:09Z","five_hour_pct":73.0,"five_hour_resets_at":"2026-07-13T01:49:59.556250+00:00","weekly_pct":26.0,"weekly_resets_at":"2026-07-19T17:59:59.556274+00:00","ok":true}
+{"ts":"2026-07-13T00:13:09Z","five_hour_pct":75.0,"five_hour_resets_at":"2026-07-13T01:49:59.792183+00:00","weekly_pct":27.0,"weekly_resets_at":"2026-07-19T17:59:59.792208+00:00","ok":true}
+{"ts":"2026-07-13T07:46:53Z","five_hour_pct":9.0,"five_hour_resets_at":"2026-07-13T11:49:59.712066+00:00","weekly_pct":49.0,"weekly_resets_at":"2026-07-19T17:59:59.712088+00:00","ok":true}
+{"ts":"2026-07-13T08:04:25Z","five_hour_pct":15.0,"five_hour_resets_at":"2026-07-13T11:49:59.566752+00:00","weekly_pct":50.0,"weekly_resets_at":"2026-07-19T17:59:59.566774+00:00","ok":true}
+{"ts":"2026-07-13T08:20:28Z","five_hour_pct":22.0,"five_hour_resets_at":"2026-07-13T11:50:00.356535+00:00","weekly_pct":51.0,"weekly_resets_at":"2026-07-19T18:00:00.356563+00:00","ok":true}
+{"ts":"2026-07-18T03:51:40Z","five_hour_pct":9.0,"five_hour_resets_at":"2026-07-18T08:10:00.153589+00:00","weekly_pct":37.0,"weekly_resets_at":"2026-07-19T18:00:00.153612+00:00","ok":true}
+{"ts":"2026-07-18T05:12:37Z","five_hour_pct":54.0,"five_hour_resets_at":"2026-07-18T08:10:00.252192+00:00","weekly_pct":46.0,"weekly_resets_at":"2026-07-19T18:00:00.252219+00:00","ok":true}
+{"ts":"2026-07-18T05:13:44Z","five_hour_pct":55.0,"five_hour_resets_at":"2026-07-18T08:09:59.730218+00:00","weekly_pct":46.0,"weekly_resets_at":"2026-07-19T17:59:59.730244+00:00","ok":true}
+{"ts":"2026-07-18T08:14:29Z","five_hour_pct":3.0,"five_hour_resets_at":"2026-07-18T13:10:00.233257+00:00","weekly_pct":49.0,"weekly_resets_at":"2026-07-19T18:00:00.233278+00:00","ok":true}
+{"ts":"2026-07-18T10:08:23Z","five_hour_pct":47.0,"five_hour_resets_at":"2026-07-18T13:09:59.939764+00:00","weekly_pct":58.0,"weekly_resets_at":"2026-07-19T17:59:59.939785+00:00","ok":true}
+{"ts":"2026-07-21T18:28:15Z","five_hour_pct":17.0,"five_hour_resets_at":"2026-07-21T22:49:59.803420+00:00","weekly_pct":17.0,"weekly_resets_at":"2026-07-26T17:59:59.803498+00:00","ok":true}
+{"ts":"2026-07-21T18:43:30Z","five_hour_pct":29.0,"five_hour_resets_at":"2026-07-21T22:50:00.389583+00:00","weekly_pct":19.0,"weekly_resets_at":"2026-07-26T18:00:00.389606+00:00","ok":true}
+{"ts":"2026-07-21T19:50:03Z","five_hour_pct":70.0,"five_hour_resets_at":"2026-07-21T22:50:00.195983+00:00","weekly_pct":27.0,"weekly_resets_at":"2026-07-26T18:00:00.196003+00:00","ok":true}

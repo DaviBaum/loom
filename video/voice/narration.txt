@@ -1,0 +1,105 @@
+Hey. Okay, small confession before we get into it, because you're gonna notice. That research report I turned in, the one the counselor uses to keep tabs on my projects? It's old. And honestly, I had an AI help me throw it together a while back, just so there'd be something on file. The actual work's been going on since then, and this video is me finally showing you what it really is. We've got nine meetings left, and I don't want to spend one of them getting you caught up from zero.
+So. There are three things I want to work on with you. We're required to pick a main one, and I want it to be this, the autorouter. That's what the whole video's about.
+The other two, just so they're on your radar. One's a passive detection system. It fuses Starlink, G P S, H F radio, and, I'm not kidding, lightning strikes, to track stealth and hypersonic aircraft without ever transmitting a thing. A family friend at Palantir told me I should actually build it, so it's a bit of a side quest, and I'll walk you through the math next time, I think I can show it tracks stealth and supersonic. The other one's a memory trick for search trees, copy-on-write on the per-object slots, that lets me expand imagined futures something like a hundred times deeper on the same hardware. Both of those can wait their turn.
+For today, the router. First half, I teach you the whole domain from nothing. It's quick, it's niche, it's genuinely not hard. Second half is the math I found in there, and some of it I think is actually new, and you're exactly the right person to tell me if I'm wrong about that.
+
+This is a circuit board. Every device you've ever owned has one. The white boxes are chips. The little legs on them are called pins, and the whole game is: certain pins have to be connected to certain other pins, with copper. Those yellow lines are the copper. They're called traces.
+Sounds trivial. At this scale it is. The problem is a real board has thousands of these connections crammed into a couple square inches, so nobody draws them by hand anymore. The software that draws them is called an autorouter. That's the entire job description. It draws every trace.
+
+Here's what got me interested though. Every commercial autorouter, all of them, has this failure mode where it just... stops. It routes ninety-something percent and quits. And it cannot tell you which situation you're in. Maybe the board's impossible. Maybe the software just isn't smart enough. Wildly different problems, and the tool can't distinguish them.
+And I know what you're already thinking. 'So write a better heuristic.' Hold that thought, because that is exactly not where this goes. There's a phrase coming later, 'a sat solver that never says un-sat.' Remember I said it.
+
+Some vocabulary first. Ninety seconds, none of it's hard, it's just niche.
+A net is a group of pins that all have to end up connected. Rule one of the whole game: copper from different nets can never touch. Which raises the obvious question, what happens when two nets have to cross? And the answer is that the board is secretly a sandwich. Copper on top, insulator, copper on the bottom. So a trace drops through a little drilled hole, that's called a via, runs underneath the other trace, and comes back up.
+Vee-uh, by the way. Board people say vee-uh. So now we do too.
+
+Two numbers run everything from here on out. Width, w, how fat the trace is. And clearance, s, the minimum air gap you have to keep between any two pieces of copper. Closer than s and the board can short, or at high voltage it can literally arc across the gap.
+The detail that matters, and I promise this pays off later: s depends on the pair. Two quiet logic signals can sit close together. A high-voltage pair needs real distance. It's basically the raw chicken rule. Some things don't get to be near each other, and it doesn't matter what's sitting between them.
+So a legal board means every width is right and every pairwise gap holds. Every pair. At the same time.
+
+Then you scale it up and it turns nasty, because every trace you place becomes an obstacle for every trace after it. The whole thing's en-pee-hard. Which I am not going to explain to you, of all people. Although I will report that it does not stand for 'no problem.' I checked.
+So nothing brute-forces this, ever, which means every router in existence is a heuristic. And that's fine! Heuristics finish real boards every day. The question I got stuck on is what a heuristic should do on the day it loses.
+
+Okay, now let's actually get into how the existing ones work. Two ideas, and they're both older than most of the people using them.
+Idea one is from 1961, Lee's algorithm, and you could teach it in your sleep. It's breadth-first search. That's it, that's the algorithm, B F S in a hard hat. Grid the board, flood outward from the start pin, the ripples go around obstacles on their own, and when one touches the target you walk it backwards and that's your route.
+Provably shortest. For one net. On an empty board. A scenario which has never once occurred.
+
+Idea two is from the nineties and it's the actually clever one. Negotiated congestion. Route all the nets greedily and just let them overlap illegally. Then charge rent. Any cell that's overbooked gets more expensive, you rip up whoever's squatting there, they reroute against the new prices, and it goes around and around, thousands of iterations, prices slowly squeezing everyone apart.
+If you've ever reorganized a full walk-in at midnight, you know this loop personally. Move the stock pot to fit the sheet pans, now the stock pot has nowhere to live. Same energy. And if 'keep repricing shared resources until the conflicts clear' sounds like a janky dual method to you... it is. Hold onto that.
+
+But here's where it goes wrong, and it's not the routing. It's the stopping. The loop exits when a retry budget runs out. That's the exit condition. A counter. And then it prints, with a straight face: ninety-five percent routed.
+Which tells you... what? Chef's kiss on ninety-five plates, chef's shrug on the rest. Is the last five percent impossible? Would attempt four-thousand-and-one have cracked it? Nobody knows. The failure carries zero information. That's what I mean by a sat solver that never says un-sat. It has two moves, win and shrug.
+So to me the fix was never a smarter heuristic. You have to change what the program is allowed to say when it's done.
+
+So mine signs a contract. Route, or certify. Every run ends exactly one of two ways. Either every net gets routed, all of them, fully legal. Or you get a certificate, an actual mathematical proof that no legal routing exists. Not for my router. For any router. Ever.
+And there's no third exit. I mean that structurally, the code has no return path that means 'dunno.' The type system does not contain a shrug.
+It's the difference between a cook who says 'couldn't make it work' and one who hands you the inventory sheet. You ordered soufflé. There are no eggs. Here's the count. One of those is an excuse.
+
+There's a name for this pattern, certifying algorithms, the Mailhorn stuff, and you probably know that literature better than I do. The idea being, don't bother verifying a hundred thousand lines of solver. Make every answer carry a witness, and have a tiny, dumb, separate program check the witness.
+So there's a second program in my system. Shares basically no code with the router. Re-measures everything from raw board geometry. I think of it as a health inspector who lives in the kitchen full-time, which sounds miserable, except I hired him on purpose. The router does not get to grade its own homework. Ever.
+
+Alright. What does a proof of impossibility actually look like? Way simpler than it has any right to be. This one is a single line. That's not a figure of speech, the proof object is literally a line.
+Look at the picture. Blocked region up top, blocked region below, a channel between, four nets that all have to get from the left side to the right side. Draw any line across the channel. Every one of those nets has to cross it. Not probably. Has to. Their endpoints are on opposite sides. That's topology, there is no clever route around a separation.
+
+And each crossing uses up room on the line. The trace's width, plus the gap to its neighbor. Add up what all the crossings consume, that's called the demand. The line has a fixed amount of free length, that's the capacity. Demand bigger than capacity? Done. No legal routing exists. Not today, not with a better algorithm. The line physically does not have the room.
+And notice what checking this takes. You measure one line and add five numbers. My code could be a haunted house inside, the proof stands on its own. That's what makes it a certificate instead of an opinion.
+
+Then it gets better, because the same math prices the fix. The infeasibility check runs through an L P, the proof it emits is a Farkas certificate, and those come with dual variables. Shadow prices. Lambda. Like the lamb, less mint jelly.
+Which means the certificate ships with a menu. Widen this channel by 0.9 millimeters, costs this much. Move that connector instead, costs that. The numbers on the slide are from a real certificate my system produced, demand 2.2 millimeters against capacity 1.3. You're 0.9 short.
+Small thing I'm weirdly proud of: when the dual is degenerate the prices genuinely aren't unique, so it reports intervals instead of pretending. The system knowing what it doesn't know is kind of the whole personality.
+
+Now. That demand number sits inside proofs, so it has to be exactly right. And the obvious way to compute it is wrong. This one hurt, because my first mental model did it too.
+Obvious way: the crossings sit along the line in some order, so stack them like plates on the pass. Width, gap, width, gap, sum the neighbors, done. Feels airtight.
+Counterexample. Three nets, four-millimeter slot. A is 0.6 wide, B 0.3, C 0.5. Neighbor gaps small, 0.2 each. But A and C are both high voltage, and the rule for that particular pair is a full millimeter. Raw chicken and salad. The potatoes can sit next to either one, fine. The chicken and the salad still need distance from each other. It's non-transitive. Being okay with your neighbor buys you nothing about the guy two seats down.
+
+So run the naive stack and just watch. A ends up at 0.5, B at 1.15, C at 1.75. All the neighbor checks pass. Now check the one pair the stack never looked at, A against C. The gap comes out to 1.25. They need 1.55. Violated. Quietly.
+The stack cross-contaminated the board and didn't even know it. And if my certificates were computed like this they'd be false proofs, which is worse than no proof. That's a clean inspection sticker on a dirty kitchen.
+
+Here's the honest version, and you'll recognize it immediately. It's a difference-constraint system. Position variables along the line, and for every pair, not just neighbors, x-j minus x-i at least D-of-i-j. And feasibility for difference constraints is a longest-path computation. Bellman. The tight packing is literally the longest path through this little graph. All pairs, k-squared of them, exact integer arithmetic.
+Trace it. Wall to A, 0.5. Then A straight to C, that fat 1.55 edge, beats going through B. Then C to the wall, 0.45. Total, 2.5 millimeters. And C's real position is 2.05, not 1.75.
+And the fun part. Bump the A-to-C rule up to 3, and demand becomes 4.5 against a 4.0 slot. Instant certificate. And the certificate names A and C, specifically. It snitches. With coordinates.
+
+Okay. Story time. The part where we were wrong. Also my favorite part.
+When my router turns a corner it uses actual circular arcs around the corner point, so several traces turning together look like lanes on a running track. Nice, because legality becomes radius arithmetic. And we had a theorem for it. A realization theorem, a stack of local, corner-by-corner checks that supposedly guaranteed the whole drawing was legal. Passed review. And, detail I love, the audit had flagged that exact theorem, in writing, as the weakest point of the whole proof.
+
+Then this thing showed up. Two triangles sharing exactly one point. A bowtie. Or fine, a far-fah-lay. This theorem was killed by pasta.
+The setup. Left triangle, an arc of radius 1.3. Mirrored on the right. The rule between these two nets demands 0.8 of separation. Every condition in the old theorem passes. The tightest one comes out 1.3 against 1.374. Satisfied, no drama.
+Then you just... measure. Where the arcs sweep past that shared point, the actual gap between them is 0.6. Point six is less than point eight. The theorem is false.
+And the diagnosis is the part worth keeping. The violation happens in a sliver of space that belongs to neither triangle. So any checklist organized by triangle physically cannot see it. It's not that the case analysis had a bug. The case analysis was the bug.
+
+The fix is almost insultingly simple, which is why I like it. Forget cases. Every arc lives inside a disk around its own corner. Radius R-hat, the arc radius plus half the width. Then you demand exactly one thing, for every pair of arcs on the entire board, adjacent, distant, doesn't matter: the two R-hats plus the clearance fit inside the distance between the corners. If the disks fit, the contents fit. That's containment, that's the whole proof.
+Run it on the bowtie. 1.3 plus 1.3 plus 0.8, that's 3.4. The corners sit 3.2 apart. Doesn't fit. Refused. Correct on the first try.
+And the bowtie itself got hash-pinned into C I. Every build re-runs it, forever, and if that configuration ever passes, the build fails. The failure of the proof is now load-bearing. I think about that a lot.
+
+Last piece of math, and it's the one I actually think is new.
+So far width was a given. It isn't. Width is physics. A power trace carrying two amps has a minimum width or it cooks itself, and not in the brown-butter way. A high-speed signal needs a specific width to hit its impedance target, and it gets a window, a range of acceptable values, not one number.
+So widths are decision variables with ranges. And what does every tool in existence do with that freedom? Throws it away. Picks all the widths up front, middle of the window, then routes. Portion sizes chosen before anyone's seen a plate.
+
+Two nets, and it falls apart. Channel fits exactly ten. Net one's window is four to six. Net two has to be six, no choice. Width-first picks five for net one, because five is the middle. Five plus six. Eleven. Eleven does not fit in ten. I checked. Twice.
+So the tool announces the board is impossible. Which is false! Four was sitting right there in the window. Four plus six is ten. Exact fit.
+Same board, same rules. Deciding widths together with the routing solves boards that width-first provably cannot. The feasible set is strictly bigger. That's not a tweak. That's domination.
+
+So why does nobody optimize jointly? Because it smells terrible. Widths push on paths, paths push on clearances, everything's coupled, and coupled usually means non-convex, and non-convex means your optimizer finds some local dip and you learn nothing. If that were the situation, the skepticism would be completely fair.
+It's not the situation. The soup turns out to be consommé.
+Watch. Fix the route's topology and ask what happens to the taut path's length when one wrap circle grows by a little dee-r. The path comes in tangent, wraps, leaves tangent. Dough around a rolling pin. And tangency is precisely the condition that makes the straight sections not change, to first order. This is the envelope theorem, in an apron. The only piece that grows is the wrapped arc, and it grows by exactly wrap angle times dee-r.
+So the derivative of length with respect to radius... is the wrap angle. An angle. You can see the gradient with your eyes. It's free.
+
+Then the second derivative comes out in closed form, which is the part I'd frame. Sum over the tangent chords: one over t-j, positive, because t-j is a length. Times u-j, u-j transpose, which is a square. Positive weights on squares. That cannot go negative, the same way you cannot un-salt a soup. Positive semidefinite by inspection. The length is convex.
+One more detail for the people who care about corners of proofs: the function stays C-one even when the contact pattern changes, when a wrap appears or disappears, because wraps are born and die at angle zero. The combinatorics jumps. The gradient doesn't. That little fact does a lot of quiet work.
+
+And convex is the whole ballgame, because convex means mixing bowl. Marble goes in, marble finds the bottom. The one bottom. Every time. And you can certify it when it gets there. Non-convex is a muffin tin. The marble stays in whichever cup it fell into, and lies to you about it.
+So joint width-and-route optimization stops being scary and becomes, honestly, Tuesday.
+
+Quick word on how it's built, because a theorem doesn't help if the code can quietly betray it.
+Every legality decision runs in exact 128-bit integer arithmetic. No epsilons anywhere near a verdict. It weighs, it doesn't eyeball. Floats only exist on the cost side, and any float that makes it into a report carries an interval that's guaranteed to bracket the truth. Same input, same output, down to the byte. Anything provisional inside is labeled provisional in the output, the program keeps track of what it proved versus what it assumed. And the health inspector re-checks all of it anyway.
+Getting burned by our own theorem taught us the posture. Assume the prover is fallible. Build the paranoia into the artifact.
+
+So. The whole video in one table. How a run ends: ninety-five percent and vibes, versus a routing or a proof. Impossible boards: undetectable, versus a checkable witness. Guidance: none, versus a priced repair menu straight off the duals. Widths: frozen up front, versus decided jointly inside a convexity theorem. Arithmetic: floating point, versus exact integers. And who checks the work: nobody, versus an independent checker whose starting assumption is that the router lies.
+And this is the part where I actually need your skepticism. Four things I'd defend as new. Certificates with priced repairs in an autorouter, nobody's done it. The convexity theorem, wrap angles as free exact gradients, I can't find it anywhere. A falsified and repaired realization theorem with the counterexample published, fields need those. And the trust architecture, top to bottom. If any of these has prior art I missed, I'd genuinely rather hear it from you than from reviewer two.
+
+Where it stands: done, and benchmarking right now. Twenty-something boards in the suite, every one either fully routed or certified impossible, everything double-checked by the inspector, runs reproducible to the byte. It's being measured head-to-head against the standard open-source router as we speak, and that comparison is the last section the paper needs.
+
+If you take one sentence from all this, take the one the whole project is built around.
+Route everything. Or prove, with an object anyone can check, that nothing could.
+The old routers gamble. This one does math in public. Benchmarks and the paper draft are next, and honestly, that's what I want the nine meetings for. Real whiteboard. Real coffee. The other two things can wait their turn.
+Tell me what I got wrong.

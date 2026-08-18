@@ -1,0 +1,24 @@
+===== FINAL =====
+-rw-r--r-- 1 Davi 197121   380684 Jul 17 17:48 out/SAMPLE_emotive.mp3
+-rw-r--r-- 1 Davi 197121   339884 Jul 17 17:48 out/SAMPLE_neutral.mp3
+-rw-r--r-- 1 Davi 197121   888524 Jul 17 18:04 out/START_f5.mp3
+-rw-r--r-- 1 Davi 197121   476204 Jul 17 17:51 out/START_natural.mp3
+-rw-r--r-- 1 Davi 197121   449804 Jul 17 17:51 out/START_warm.mp3
+-rw-r--r-- 1 Davi 197121 22523564 Jul 17 17:59 out/chatterbox-emotive.mp3
+-rw-r--r-- 1 Davi 197121 34849004 Jul 17 18:11 out/xtts-v2.mp3
+----- FAILED lines (if any) -----
+Traceback (most recent call last):
+FileNotFoundError: Could not find module 'C:\Users\Davi\loom\video\voice\.venv-f5\Lib\site-packages\torchcodec\libtorchcodec_core5.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+Traceback (most recent call last):
+FileNotFoundError: Could not find module 'C:\Users\Davi\loom\video\voice\.venv-f5\Lib\site-packages\torchcodec\libtorchcodec_core4.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+[end of libtorchcodec loading traceback].
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+----- last log lines -----
+drwxr-xr-x 1 Davi 197121        0 Jul 17 18:11 ..
+-rw-r--r-- 1 Davi 197121   380684 Jul 17 17:48 SAMPLE_emotive.mp3
+-rw-r--r-- 1 Davi 197121   339884 Jul 17 17:48 SAMPLE_neutral.mp3
+-rw-r--r-- 1 Davi 197121   888524 Jul 17 18:04 START_f5.mp3
+-rw-r--r-- 1 Davi 197121   476204 Jul 17 17:51 START_natural.mp3
+-rw-r--r-- 1 Davi 197121   449804 Jul 17 17:51 START_warm.mp3
+-rw-r--r-- 1 Davi 197121 22523564 Jul 17 17:59 chatterbox-emotive.mp3
+-rw-r--r-- 1 Davi 197121 34849004 Jul 17 18:11 xtts-v2.mp3

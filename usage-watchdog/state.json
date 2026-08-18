@@ -1,0 +1,61 @@
+{
+  "paused_by_dave": [
+    {
+      "run_id": "wf_6f5da290-6ad",
+      "script_path": "C:\\Users\\Davi\\.claude\\projects\\C--Users-Davi-loom\\fa7a99ce-2b19-4193-a6bb-fa1ed89b99f0\\workflows\\scripts\\m2-physics-wf_6f5da290-6ad.js",
+      "description": "M2 physics (paused by Dave 2026-07-12, resume anytime)"
+    },
+    {
+      "run_id": "wf_17cea11e-85e",
+      "script_path": "C:\\Users\\Davi\\.claude\\projects\\C--Users-Davi-loom\\fa7a99ce-2b19-4193-a6bb-fa1ed89b99f0\\workflows\\scripts\\m4-design-wf_17cea11e-85e.js",
+      "description": "M4 design panel (paused by Dave, 3 proposals on disk, judge pending)"
+    }
+  ],
+  "drill": null,
+  "workflows": [
+    {
+      "run_id": "wf_6bfbc4bb-13b",
+      "task_id": "wqk23yz0l",
+      "script_path": "C:\\Users\\Davi\\.claude\\projects\\C--Users-Davi-loom\\fa7a99ce-2b19-4193-a6bb-fa1ed89b99f0\\workflows\\scripts\\dave-fullmath-wf_6bfbc4bb-13b.js",
+      "description": "DAVE FULL-MATH EXPANSION (13 capabilities + audit loop)"
+    },
+    {
+      "run_id": "wf_55d578bf-cf3",
+      "task_id": "wskvh99q9",
+      "script_path": "C:\\Users\\Davi\\.claude\\projects\\C--Users-Davi-loom\\3f721243-e620-463b-9aea-023c146f8710\\workflows\\scripts\\wave6-theory-gauntlet-wf_55d578bf-cf3.js",
+      "description": "WAVE6 theory+gauntlet fleet (GPU design, capability closure, 10-board baseline, synthesis) \u2014 launched 2026-07-17 ~22:55 CT at 9% five-hour"
+    },
+    {
+      "run_id": "wf_85c2d425-21c",
+      "task_id": "wwpil0wy6",
+      "script_path": "C:\\Users\\Davi\\.claude\\projects\\c--Users-Davi-loom\\3f721243-e620-463b-9aea-023c146f8710\\workflows\\scripts\\wave6-build-m0-m1-wf_85c2d425-21c.js",
+      "description": "WAVE6 BUILD M0+M1 (honesty hotfix, fabgate, baseline repair, GPU kernels + bit-compare) \u2014 launched 2026-07-18 00:22 CT at 55% five-hour ON DAVE'S ORDER; expect usage-wall pause ~01:20 CT, resume from cache after 03:10 CT reset (timer bx8rj9ot2 armed)"
+    },
+    {
+      "run_id": "wf_ba6a546f-21a",
+      "task_id": "wljel1vd0",
+      "script_path": "C:\\Users\\Davi\\.claude\\projects\\C--Users-Davi-loom\\3f721243-e620-463b-9aea-023c146f8710\\workflows\\scripts\\wave6-m0d-finish-wf_ba6a546f-21a.js",
+      "description": "M0d gauntlet-baseline finisher (token-cheap, CPU-heavy) \u2014 launched 05:12 CT at 47%"
+    },
+    {
+      "run_id": "wf_8e732749-2b3",
+      "task_id": "wjlwvxtpu",
+      "script_path": "C:\\Users\\Davi\\.claude\\projects\\C--Users-Davi-loom\\b242d523-e9ec-45f9-a45c-8f04cc2ea6f6\\workflows\\scripts\\polygence-deck-build-wf_8e732749-2b3.js",
+      "description": "Polygence deck build fleet (blueprint->review->8 sections->assemble->tri-audit->fix) \u2014 launched 2026-07-21 13:48 CT at 29% five-hour"
+    }
+  ],
+  "thresholds": {
+    "pause_pct": 97,
+    "project_pct": 99
+  },
+  "resume_at": null,
+  "mode": "monitoring",
+  "pending_launches": [
+    {
+      "name": "WAVE6 M2 \u2014 GPU integration behind the flag",
+      "launch_after": "2026-07-18T13:10:00Z",
+      "source": "WAVE6.md M2 + ADV-06/08/10/13/15/16 amendments; M1 complete at ecc0de6, G-BIT green",
+      "reason": "M2 is the big router-core task; launching on a fresh window per fleet discipline"
+    }
+  ]
+}

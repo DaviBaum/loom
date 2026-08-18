@@ -1,0 +1,23 @@
+===== F5 SAMPLE RESULT =====
+(no mp3 — see errors below)
+----- log tail -----
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "C:\Users\Davi\loom\video\voice\.venv-f5\lib\site-packages\torchcodec\_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\_ops.py", line 1357, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\ctypes\__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+FileNotFoundError: Could not find module 'C:\Users\Davi\loom\video\voice\.venv-f5\Lib\site-packages\torchcodec\libtorchcodec_core5.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "C:\Users\Davi\loom\video\voice\.venv-f5\lib\site-packages\torchcodec\_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\_ops.py", line 1357, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\ctypes\__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+FileNotFoundError: Could not find module 'C:\Users\Davi\loom\video\voice\.venv-f5\Lib\site-packages\torchcodec\libtorchcodec_core4.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+[end of libtorchcodec loading traceback].
+[17:57:08] finished

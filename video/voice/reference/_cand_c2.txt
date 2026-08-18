@@ -1,0 +1,1 @@
+system which combines Starlink, GNSS, HF radio, and lightning. Yeah, I said lightning. Lightning strikes to

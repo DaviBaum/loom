@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Router That Can't Lie — 20-min recording script</title>
+<style>
+  :root{
+    --bg:#14181d; --panel:#1b2129; --panel2:#171d24; --ink:#e8eaed; --dim:#9aa5b1;
+    --chalk:#f2f2ee; --yellow:#ffd35c; --teal:#53d1e0; --pink:#ff6d9d; --green:#71cf6d;
+    --orange:#ffa94d; --red:#ff6b6b; --line:#2a3340; --purple:#b197fc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 20px 90px}
+  h1{font-size:30px;margin:0 0 4px;color:var(--chalk)}
+  h1 .accent{color:var(--yellow)}
+  .subtitle{color:var(--dim);margin:0 0 16px}
+
+  nav.jump{position:sticky;top:0;z-index:50;background:#10141a;border-bottom:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;margin:0 -20px 22px}
+  nav.jump a{color:var(--dim);text-decoration:none;font-size:12.5px;border:1px solid var(--line);
+    border-radius:999px;padding:3px 10px;white-space:nowrap}
+  nav.jump a b{color:var(--yellow);font-weight:700}
+  nav.jump a:hover{color:var(--chalk);border-color:var(--dim)}
+
+  .runbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
+  .runbar div{height:100%}
+  .runlabels{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-bottom:24px}
+
+  .howto{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:24px}
+  .howto h2{margin:0 0 8px;font-size:17px;color:var(--teal)}
+  .howto ul{margin:6px 0 0;padding-left:20px;color:var(--dim)}
+  .howto li{margin:4px 0}
+  .howto b{color:var(--ink)}
+
+  .pronkey{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:30px}
+  .pronkey h2{margin:0 0 10px;font-size:17px;color:var(--purple)}
+  .pronkey .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 22px;font-size:14px}
+  .pronkey .grid div{padding:2px 0;color:var(--dim)}
+  .pronkey b{color:var(--chalk);font-weight:600}
+  .pronkey em{color:var(--purple);font-style:normal}
+
+  section.seg{margin:0 0 14px;scroll-margin-top:60px}
+  .seghead{display:flex;align-items:baseline;gap:14px;padding:12px 4px;border-bottom:2px solid var(--line)}
+  .chip{background:var(--yellow);color:#20242a;font-weight:700;font-size:13px;border-radius:999px;padding:2px 12px;white-space:nowrap}
+  .seghead h2{margin:0;font-size:21px;color:var(--chalk)}
+  .seghead .wc{margin-left:auto;color:var(--dim);font-size:12.5px;white-space:nowrap}
+
+  .beat{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  .beathead{display:flex;gap:10px;align-items:center;background:var(--panel2);border-bottom:1px solid var(--line);padding:7px 14px}
+  .bnum{background:var(--purple);color:#191d24;font-weight:800;font-size:13px;border-radius:6px;padding:1px 9px}
+  .btime{color:var(--dim);font-size:12.5px}
+  .bwhat{color:var(--dim);font-size:12.5px;margin-left:auto;text-transform:uppercase;letter-spacing:.08em}
+  .say{padding:14px 20px 6px;font-size:18.5px;line-height:1.75;color:var(--chalk)}
+  .say p{margin:0 0 12px}
+  .say em{color:var(--yellow);font-style:normal;font-weight:600}
+  .draw{margin:0 20px 12px;padding:9px 14px;background:#20242c;border-left:4px solid var(--orange);border-radius:6px;color:var(--orange);font-size:14.5px}
+  .draw::before{content:"✎ DRAW — ";font-weight:700}
+  .pron{margin:0 20px 14px;padding:8px 14px;background:#231f2e;border-left:4px solid var(--purple);border-radius:6px;color:#cfc4f4;font-size:13.5px}
+  .pron::before{content:"🗣 SAY IT — ";font-weight:700;color:var(--purple)}
+
+  .board{background:#111417;border:1px solid #2c3542;border-radius:10px;padding:10px;margin:0 0 14px}
+  .board figcaption{color:var(--dim);font-size:13px;padding:6px 4px 0}
+  .fig{margin:14px 0}
+  .figtag{display:inline-block;background:var(--teal);color:#14232a;font-weight:800;font-size:12px;border-radius:5px;padding:1px 8px;margin-bottom:6px}
+  svg{display:block;width:100%;height:auto}
+
+  .sym{background:#111417;border:1px solid #2c3542;border-left:4px solid var(--teal);border-radius:8px;padding:12px 16px;margin:12px 0}
+  .sym .big{font-size:21px;color:var(--chalk);font-family:Georgia,"Times New Roman",serif}
+  .sym .big i{color:var(--yellow);font-style:italic}
+  .sym .read{margin-top:8px;color:#b9e8b4;font-size:14.5px}
+  .sym .read::before{content:"🗣 read it aloud: ";color:var(--green);font-weight:700}
+  .sym code{display:block;margin-top:6px;font-size:12px;color:var(--teal);background:none;padding:0;word-break:break-all}
+  .note{background:#232a1c;border:1px solid #3d4a2a;border-radius:8px;padding:10px 14px;color:#cfe3b8;font-size:14px;margin:10px 0}
+  .cheat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-top:30px;scroll-margin-top:60px}
+  .cheat h2{color:var(--yellow);margin-top:0}
+  .cheat .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  sub,sup{font-size:70%}
+  .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.1;margin:0 3px}
+  .frac span:first-child{border-bottom:1px solid var(--chalk);padding:0 4px}
+  table.vs{width:100%;border-collapse:collapse;background:#111417;border:1px solid #2c3542}
+  table.vs th,table.vs td{padding:8px 12px;border-bottom:1px solid #232b36;font-size:14.5px;text-align:left;vertical-align:top}
+  table.vs th{color:var(--chalk);background:#171d24}
+  table.vs td:first-child{color:var(--dim);width:24%}
+  table.vs td.bad{color:var(--red)}
+  table.vs td.good{color:var(--green)}
+</style>
+</head>
+<body>
+
+<nav class="jump">
+  <a href="#s0"><b>0</b> Hook 0:00</a>
+  <a href="#s1"><b>1</b> The game 1:10</a>
+  <a href="#s2"><b>2</b> How routers work 3:10</a>
+  <a href="#s3"><b>3</b> Route-or-certify 5:10</a>
+  <a href="#s4"><b>4</b> The pair trap 8:10</a>
+  <a href="#s5"><b>5</b> The bowtie 10:40</a>
+  <a href="#s6"><b>6</b> Convexity 13:20</a>
+  <a href="#s7"><b>7</b> Method + status 16:30</a>
+  <a href="#s8"><b>8</b> Outro 19:00</a>
+  <a href="#cheat">Cheat sheet</a>
+  <a href="#pron">Pronunciation</a>
+</nav>
+
+<div class="wrap">
+
+<h1>The Router That <span class="accent">Can't Lie</span></h1>
+<p class="subtitle">20-minute Khan-style recording script. Your viewer: brilliant — serious math, serious CS — and has <b>never heard the word "autorouter."</b> So the arc is: teach the object warmly from zero, then flex the actual theorems, then show exactly why this one is different. Human voice throughout, kitchen garnish, and dad jokes that only work in this domain.</p>
+
+<div class="runbar">
+  <div style="width:5.8%;background:#ffd35c"></div>
+  <div style="width:10%;background:#53d1e0"></div>
+  <div style="width:10%;background:#ff6b6b"></div>
+  <div style="width:15%;background:#71cf6d"></div>
+  <div style="width:12.5%;background:#ffa94d"></div>
+  <div style="width:13.4%;background:#ff6d9d"></div>
+  <div style="width:15.8%;background:#b197fc"></div>
+  <div style="width:12.5%;background:#63e6be"></div>
+  <div style="width:5%;background:#ffd35c"></div>
+</div>
+<div class="runlabels"><span>0:00</span><span>4:00</span><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span></div>
+
+<div class="howto">
+  <h2>How to record with this</h2>
+  <ul>
+    <li><b>The unit is the BEAT</b> (numbered 1–29). Each beat: say the big text, do the orange DRAW bar, write the formula card if there is one. Lose your place? You're just "on beat 17."</li>
+    <li><b>Don't recite.</b> Read a beat, look up, say it your way. Phrasing is disposable — <em>numbers and theorem statements are not.</em></li>
+    <li><b>The audience rule:</b> they're new to <i>this domain</i>, not to thinking. Teach the object generously; when you hit ideas they already own (BFS, duality, convexity), <em>nod, don't lecture</em> — "you'll recognize this." Explain the routing, never the computing.</li>
+    <li><b>The fun:</b> jokes and kitchen analogies are placed, not sprinkled — each one carries a concept. Deliver deadpan, never wink, keep moving. Cut any joke that isn't you; never cut a number.</li>
+    <li><b>Purple bars</b> = pronunciation for that beat. <b>Green lines on formula cards</b> = the literal sentence you speak while writing the symbols.</li>
+    <li><b>FIG 1–17</b> sit where you draw them — to scale where scale matters (bowtie, stacks, tangents).</li>
+  </ul>
+</div>
+
+<div class="pronkey" id="pron">
+  <h2>Master pronunciation key</h2>
+  <div class="grid">
+    <div><b>autorouter</b> — <em>AW-toh-roo-ter</em></div>
+    <div><b>via</b> — <em>VEE-uh</em> (board-people convention)</div>
+    <div><b>clearance</b> — <em>KLEER-ens</em></div>
+    <div><b>impedance</b> — <em>im-PEE-dens</em></div>
+    <div><b>heuristic</b> — <em>hyoo-RISS-tik</em></div>
+    <div><b>non-transitive</b> — <em>non-TRAN-zih-tiv</em></div>
+    <div><b>lambda (λ)</b> — <em>LAM-duh</em></div>
+    <div><b>phi (Φ)</b> — <em>FY</em> (rhymes with sky)</div>
+    <div><b>Farkas</b> — <em>FAR-kush</em> (Hungarian; FAR-kus is fine)</div>
+    <div><b>Hessian</b> — <em>HESH-in</em></div>
+    <div><b>semidefinite</b> — <em>sem-ee-DEF-in-it</em></div>
+    <div><b>Mehlhorn</b> — <em>MAIL-horn</em> (if you cite him)</div>
+    <div><b>envelope theorem</b> — <em>ON-vel-ohp</em></div>
+    <div><b>homotopy</b> — <em>huh-MOT-uh-pee</em></div>
+    <div><b>concentric</b> — <em>kun-SEN-trik</em></div>
+    <div><b>invariant</b> — <em>in-VAIR-ee-int</em></div>
+    <div><b>UNSAT</b> — <em>"un-sat"</em></div>
+    <div><b>≤</b> — say <em>"is at most"</em></div>
+    <div><b>⇒</b> — say <em>"which means"</em></div>
+    <div><b>R̂</b> — say <em>"R-hat"</em></div>
+    <div><b>‖v₁−v₂‖</b> — say <em>"the distance between the corners"</em></div>
+    <div><b>u<sub>j</sub>u<sub>j</sub>ᵀ</b> — say <em>"u-j, u-j-transpose"</em></div>
+    <div><b>⪰ 0</b> — say <em>"positive semidefinite"</em></div>
+    <div><b>O(k²)</b> — say <em>"order k-squared"</em></div>
+    <div><b>x<sub>j</sub> − x<sub>i</sub> ≥ D(i,j)</b> — say <em>"x-j minus x-i is at least D-of-i-j"</em></div>
+  </div>
+</div>
+
+<!-- ================================================================ S0 -->
+<section class="seg" id="s0">
+  <div class="seghead"><span class="chip">0:00 – 1:10</span><h2>Segment 0 — Hook: the green thing in everything</h2><span class="wc">~180 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 1</span><span class="btime">0:00</span><span class="bwhat">teach the object</span></div>
+    <div class="say">
+      <p>Okay — grab any gadget you own and crack it open. There's a green board inside. Every single time. Printed circuit board. And its job is almost embarrassingly simple to state: you've got chips, each chip has little metal legs called pins, and certain pins <em>have</em> to be wired to certain other pins. The wires are skinny copper strips called traces. That's it. That's the whole product.</p>
+      <p>Except a real board needs <em>thousands</em> of these connections, in a space the size of a cracker. So nobody draws them by hand — there's software that does it, and it's called an <em>autorouter</em>. You hand it the endpoints, it draws all the geometry.</p>
+    </div>
+    <div class="pron">autorouter = <b>AW-toh-roo-ter</b>. You'll say it thirty times — get comfortable now.</div>
+    <div class="draw">FIG 1 while talking: green rectangle → two chip boxes → pin ticks → three yellow traces. Loose and quick.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 1</span>
+    <svg viewBox="0 0 460 240">
+      <rect x="14" y="14" width="432" height="212" rx="10" fill="none" stroke="#71cf6d" stroke-width="3"/>
+      <g stroke="#f2f2ee" stroke-width="2.5" fill="none">
+        <rect x="60" y="60" width="84" height="84" rx="4"/>
+        <rect x="310" y="110" width="84" height="70" rx="4"/>
+      </g>
+      <text x="102" y="107" fill="#f2f2ee" font-size="15" text-anchor="middle">chip</text>
+      <text x="352" y="150" fill="#f2f2ee" font-size="15" text-anchor="middle">chip</text>
+      <g stroke="#f2f2ee" stroke-width="2.5">
+        <line x1="144" y1="75" x2="162" y2="75"/><line x1="144" y1="100" x2="162" y2="100"/><line x1="144" y1="125" x2="162" y2="125"/>
+        <line x1="292" y1="125" x2="310" y2="125"/><line x1="292" y1="150" x2="310" y2="150"/><line x1="292" y1="170" x2="310" y2="170"/>
+      </g>
+      <g stroke="#ffd35c" stroke-width="3.5" fill="none" stroke-linecap="round">
+        <path d="M162 75 C 220 75, 240 125, 292 125"/>
+        <path d="M162 100 C 225 100, 235 150, 292 150"/>
+        <path d="M162 125 C 215 125, 230 170, 292 170"/>
+      </g>
+      <text x="225" y="48" fill="#ffd35c" font-size="14">copper "traces"</text>
+      <text x="118" y="168" fill="#9aa5b1" font-size="13">pins / "pads"</text>
+    </svg>
+    <figcaption>The opening sketch. Board green, chips white, traces yellow.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 2</span><span class="btime">0:40</span><span class="bwhat">the promise</span></div>
+    <div class="say">
+      <p>Now here's the thing nobody tells you, and it's the reason this video exists. Every autorouter you can actually buy has the same dirty little secret: when it fails, it just... gives up. Quietly. It cannot tell you whether the board was impossible or whether it just wasn't clever enough — and by the end of this video you'll see why I describe that as <em>a SAT solver that never says UNSAT</em>, and what it took to build one that does. There's some genuinely new math in here. Let's go.</p>
+    </div>
+    <div class="pron">UNSAT = <b>"un-sat."</b> Tease it here, cash it in fully at beat 9.</div>
+    <div class="draw">Write and underline: <b>autorouter = software that draws every trace</b>. Underline "every" as you say it.</div>
+  </div>
+</section>
+
+<!-- ================================================================ S1 -->
+<section class="seg" id="s1">
+  <div class="seghead"><span class="chip">1:10 – 3:10</span><h2>Segment 1 — The game, from zero (it's not complicated, it's niche)</h2><span class="wc">~360 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 3</span><span class="btime">1:10</span><span class="bwhat">nets</span></div>
+    <div class="say">
+      <p>Let me set the game up properly, because the rules are the whole reason this is interesting. And none of this is complicated — it's just niche. Ninety seconds of vocabulary and we're dangerous.</p>
+      <p>A group of pins that must all end up electrically connected is called a <em>net</em>. So the input is a ticket rail: net one is these three pins, net two is those two — order after order, hundreds of them, all firing at once. The output is geometry. For multi-pin nets it's actually a Steiner tree of copper — but drawn fat, in metal.</p>
+    </div>
+    <div class="pron">Steiner = <b>STY-ner</b> — safe to drop; your viewer knows Steiner trees even if they've never seen one soldered.</div>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 4</span><span class="btime">1:45</span><span class="bwhat">layers &amp; vias</span></div>
+    <div class="say">
+      <p>Rule one: copper from different nets can never, ever touch. So what happens when two nets have to cross? They can't touch... and they have to cross. Well — surprise — the board is secretly a sandwich. Copper, insulation, copper. So a trace drills down through a tiny plated hole called a <em>via</em>, takes the dumbwaiter down a floor, scoots underneath, and pops back up. We're not routing on a sheet of paper. We're routing in a stack of them.</p>
+    </div>
+    <div class="pron">via = <b>VEE-uh</b>. Board people say VEE-uh; now you do too.</div>
+    <div class="draw">FIG 2: yellow trace across → teal trace down → two via circles → dashed underneath ("scoots") → sandwich side-view in the corner.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 2</span>
+    <svg viewBox="0 0 460 200">
+      <g stroke="#ffd35c" stroke-width="4" fill="none" stroke-linecap="round"><path d="M30 55 H 430"/></g>
+      <g stroke="#53d1e0" stroke-width="4" fill="none" stroke-linecap="round">
+        <path d="M230 15 V 33"/>
+        <path d="M230 51 V 96" stroke-dasharray="7 6"/>
+        <path d="M230 114 V 132"/>
+      </g>
+      <circle cx="230" cy="42" r="7" fill="none" stroke="#53d1e0" stroke-width="3"/>
+      <circle cx="230" cy="105" r="7" fill="none" stroke="#53d1e0" stroke-width="3"/>
+      <text x="248" y="46" fill="#53d1e0" font-size="13">via (plated hole)</text>
+      <text x="34" y="43" fill="#ffd35c" font-size="13">net A — top layer</text>
+      <text x="248" y="86" fill="#9aa5b1" font-size="13">net B, one floor down</text>
+      <g transform="translate(30,148)">
+        <rect x="0" y="0" width="170" height="9" fill="#c8873a"/>
+        <rect x="0" y="9" width="170" height="20" fill="#3a4351"/>
+        <rect x="0" y="29" width="170" height="9" fill="#c8873a"/>
+        <text x="178" y="9" fill="#9aa5b1" font-size="12">copper</text>
+        <text x="178" y="24" fill="#9aa5b1" font-size="12">insulator</text>
+        <text x="178" y="40" fill="#9aa5b1" font-size="12">copper</text>
+      </g>
+    </svg>
+    <figcaption>The crossing trick + the sandwich. Draw the dashed part slowly while saying "scoots underneath."</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 5</span><span class="btime">2:15</span><span class="bwhat">the two numbers</span></div>
+    <div class="say">
+      <p>Rule two — and here are the two numbers the entire video secretly runs on. Every trace has a <em>width</em>, w. And between any two pieces of copper there's a required minimum gap called <em>clearance</em>, s. Too close and the board shorts, or arcs over at high voltage.</p>
+      <p>And crucially — s is <em>pair-dependent</em>. Different pairs, different rules. Clearance is the raw-chicken rule of this domain: some pairs simply don't get to be near each other, no matter who's between them. File that away — it has a punchline coming.</p>
+      <p>So "legal" means: right widths, and every pairwise gap respected, everywhere, simultaneously. Every pair. Remember that phrase.</p>
+    </div>
+    <div class="pron">clearance = <b>KLEER-ens</b>.</div>
+    <div class="draw">FIG 3: two fat bars, bracket w, bracket s, and write "pair-dependent!" next to s.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 3</span>
+    <svg viewBox="0 0 460 120">
+      <g stroke="#ffd35c" stroke-width="16" stroke-linecap="round"><path d="M40 35 H 420" fill="none"/></g>
+      <g stroke="#53d1e0" stroke-width="16" stroke-linecap="round"><path d="M40 90 H 420" fill="none"/></g>
+      <g stroke="#f2f2ee" stroke-width="1.6">
+        <line x1="150" y1="27" x2="150" y2="43"/><line x1="145" y1="27" x2="155" y2="27"/><line x1="145" y1="43" x2="155" y2="43"/>
+        <line x1="260" y1="43" x2="260" y2="82"/><line x1="255" y1="43" x2="265" y2="43"/><line x1="255" y1="82" x2="265" y2="82"/>
+      </g>
+      <text x="162" y="40" fill="#f2f2ee" font-size="15" font-style="italic">w — width</text>
+      <text x="272" y="67" fill="#f2f2ee" font-size="15" font-style="italic">s — clearance (pair-dependent!)</text>
+    </svg>
+    <figcaption>The two numbers. "Pair-dependent" is the seed of segment 4's payoff.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 6</span><span class="btime">2:45</span><span class="bwhat">why it's hard</span></div>
+    <div class="say">
+      <p>Now scale it. Hundreds of nets, thousands of pins, and every trace you commit becomes an obstacle for every trace after it. This is NP-hard — which, as you know, does not stand for "no problem." I checked. It's a four-hundred-cover banquet where every plate you send blocks the next one.</p>
+      <p>So the real question was never "can software try hard?" It's: <em>what should software do when trying isn't enough?</em> Hold that — first let's see what the existing tools actually do.</p>
+    </div>
+    <div class="draw">FIG 4: dots everywhere, six tangled colored routes, fast and messy, then "× 1000" in red. Five seconds — it's about scale, not detail.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 4</span>
+    <svg viewBox="0 0 460 150">
+      <rect x="14" y="10" width="432" height="130" rx="8" fill="none" stroke="#71cf6d" stroke-width="2"/>
+      <g fill="#f2f2ee">
+        <circle cx="60" cy="40" r="3"/><circle cx="60" cy="70" r="3"/><circle cx="60" cy="100" r="3"/>
+        <circle cx="120" cy="30" r="3"/><circle cx="120" cy="60" r="3"/><circle cx="120" cy="115" r="3"/>
+        <circle cx="200" cy="45" r="3"/><circle cx="200" cy="90" r="3"/><circle cx="270" cy="35" r="3"/>
+        <circle cx="270" cy="75" r="3"/><circle cx="340" cy="55" r="3"/><circle cx="340" cy="105" r="3"/>
+        <circle cx="400" cy="40" r="3"/><circle cx="400" cy="85" r="3"/>
+      </g>
+      <g fill="none" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+        <path d="M60 40 C 100 20, 180 60, 200 45" stroke="#ffd35c"/>
+        <path d="M60 70 C 130 95, 160 60, 200 90" stroke="#53d1e0"/>
+        <path d="M120 30 C 200 15, 240 55, 270 35" stroke="#ff6d9d"/>
+        <path d="M120 60 C 190 80, 230 60, 270 75" stroke="#71cf6d"/>
+        <path d="M60 100 C 150 130, 260 120, 340 105" stroke="#ffa94d"/>
+        <path d="M120 115 C 230 140, 300 80, 340 55" stroke="#b197fc"/>
+        <path d="M270 35 C 320 20, 370 30, 400 40" stroke="#ffd35c"/>
+        <path d="M200 90 C 280 110, 350 95, 400 85" stroke="#53d1e0"/>
+      </g>
+      <text x="230" y="34" fill="#ff6b6b" font-size="20" text-anchor="middle" font-weight="700">× 1000</text>
+    </svg>
+    <figcaption>Messy on purpose — the mess is the point.</figcaption>
+  </figure>
+</section>
+
+<!-- ================================================================ S2 -->
+<section class="seg" id="s2">
+  <div class="seghead"><span class="chip">3:10 – 5:10</span><h2>Segment 2 — How every autorouter on earth works (and the moment it lies)</h2><span class="wc">~360 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 7</span><span class="btime">3:10</span><span class="bwhat">Lee's algorithm</span></div>
+    <div class="say">
+      <p>Sixty years of state of the art, two ideas, and you'll recognize both on sight.</p>
+      <p>Idea one, nineteen sixty-one, Lee's algorithm — and I promise you already know it: it's breadth-first search in a hard hat. Grid the board, flood outward from the source like ripples in a pond — one, two, three — ripples flow around obstacles for free, first ripple to touch the target wins, walk back the parents. Done. Guaranteed shortest path... for <em>one</em> net... on an <em>empty</em> board. Which is a situation that has never occurred in history.</p>
+    </div>
+    <div class="pron">heuristic = <b>hyoo-RISS-tik</b>. "Lee, 1961" — say the name and year; the lineage matters to this viewer.</div>
+    <div class="draw">FIG 5: grid, gray obstacle, S and T, dashed ripples (count out loud), green path around to T.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 5</span>
+    <svg viewBox="0 0 460 250">
+      <g stroke="#2c3542" stroke-width="1">
+        <path d="M30 20 H 350 M30 60 H350 M30 100 H350 M30 140 H350 M30 180 H350 M30 220 H350"/>
+        <path d="M30 20 V 220 M70 20 V220 M110 20 V220 M150 20 V220 M190 20 V220 M230 20 V220 M270 20 V220 M310 20 V220 M350 20 V220"/>
+      </g>
+      <rect x="150" y="60" width="40" height="120" fill="#5a6673"/>
+      <text x="50" y="206" fill="#71cf6d" font-size="18" text-anchor="middle" font-weight="700">S</text>
+      <text x="330" y="46" fill="#ff6d9d" font-size="18" text-anchor="middle" font-weight="700">T</text>
+      <g fill="none" stroke="#ffd35c" stroke-width="1.8" stroke-dasharray="6 6">
+        <circle cx="50" cy="200" r="45"/>
+        <circle cx="50" cy="200" r="90"/>
+        <circle cx="50" cy="200" r="135"/>
+        <circle cx="50" cy="200" r="180"/>
+      </g>
+      <text x="96" y="176" fill="#ffd35c" font-size="12">1</text>
+      <text x="136" y="140" fill="#ffd35c" font-size="12">2</text>
+      <text x="172" y="105" fill="#ffd35c" font-size="12">3</text>
+      <text x="212" y="70" fill="#ffd35c" font-size="12">4</text>
+      <g stroke="#71cf6d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 200 V 120 L 130 120 L 130 40 L 330 40"/>
+      </g>
+      <text x="368" y="105" fill="#f2f2ee" font-size="13.5">Lee, 1961:</text>
+      <text x="368" y="123" fill="#f2f2ee" font-size="13.5">BFS in a</text>
+      <text x="368" y="141" fill="#f2f2ee" font-size="13.5">hard hat</text>
+    </svg>
+    <figcaption>A nod, not a lesson — your viewer teaches BFS.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 8</span><span class="btime">4:00</span><span class="bwhat">negotiated congestion</span></div>
+    <div class="say">
+      <p>Idea two, from the nineties, handles the fighting — PathFinder-style <em>negotiated congestion</em>. Route everything greedily, let nets overlap illegally, then charge rent: every over-used cell raises its price, the losers get ripped up and rerouted against the new prices, and you spin that loop thousands of times.</p>
+      <p>If you've ever reorganized a packed walk-in at midnight — move the stock pot to fit the sheet pans, now the stock pot has nowhere to live, now the pans have to move — that's this algorithm. That exact feeling, in a loop. And if "iteratively reprice shared resources until the overlap clears" sounds like a crude dual method to you... yes. Exactly. Hold that instinct — in my system it becomes literal.</p>
+    </div>
+    <div class="draw">FIG 6: the four-step loop with arrows spinning, then the red exit arrow.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 6</span>
+    <svg viewBox="0 0 460 220">
+      <defs>
+        <marker id="arrT" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#53d1e0"/></marker>
+        <marker id="arrX" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ff6b6b"/></marker>
+      </defs>
+      <g fill="none" stroke="#53d1e0" stroke-width="2.5">
+        <path d="M 205 32 A 78 78 0 0 1 262 62" marker-end="url(#arrT)"/>
+        <path d="M 276 84 A 78 78 0 0 1 262 158" marker-end="url(#arrT)"/>
+        <path d="M 245 172 A 78 78 0 0 1 120 152" marker-end="url(#arrT)"/>
+        <path d="M 106 130 A 78 78 0 0 1 168 36" marker-end="url(#arrT)"/>
+      </g>
+      <text x="185" y="24" fill="#f2f2ee" font-size="14" text-anchor="middle">route next net</text>
+      <text x="300" y="78" fill="#ffa94d" font-size="14">overlap!</text>
+      <text x="190" y="200" fill="#f2f2ee" font-size="14" text-anchor="middle">rip up the loser</text>
+      <text x="86" y="86" fill="#f2f2ee" font-size="14" text-anchor="end">raise prices,</text>
+      <text x="86" y="104" fill="#f2f2ee" font-size="14" text-anchor="end">reroute</text>
+      <text x="190" y="110" fill="#9aa5b1" font-size="12.5" text-anchor="middle">negotiated congestion</text>
+      <path d="M 292 120 L 388 148" stroke="#ff6b6b" stroke-width="3" fill="none" marker-end="url(#arrX)"/>
+      <text x="366" y="172" fill="#ff6b6b" font-size="13.5" text-anchor="middle">budget exhausted:</text>
+      <text x="366" y="192" fill="#ff6b6b" font-size="15" text-anchor="middle" font-weight="700">"95% routed" 🤷</text>
+    </svg>
+    <figcaption>Crude dual ascent, no convergence certificate — and its exit.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 9</span><span class="btime">4:35</span><span class="bwhat">the villain</span></div>
+    <div class="say">
+      <p>But look at the exit condition. When does the loop stop? ...When it stops. When the retry budget runs out. And then it prints the most useless sentence in electronics: <em>"95 percent routed."</em> Chef's kiss on ninety-five percent of the plates. Chef's shrug on the rest.</p>
+      <p>And here's the critique, and it's not about quality — it's epistemic. Is that last five percent impossible? Or one clever move away? <em>The algorithm has no idea.</em> A heuristic's failure carries zero information. It is — and now the phrase should land — a SAT solver that never says UNSAT. It either wins, or it shrugs. The fix isn't a better heuristic. The fix is changing what the program is <em>obligated to output</em>.</p>
+    </div>
+    <div class="draw">Write, big: <b>"failure ≠ evidence"</b> — then <b>"change the output contract."</b> Slow down; this is the turn of the whole video.</div>
+  </div>
+</section>
+
+<!-- ================================================================ S3 -->
+<section class="seg" id="s3">
+  <div class="seghead"><span class="chip">5:10 – 8:10</span><h2>Segment 3 — Route-or-certify: a router that must show its work</h2><span class="wc">~480 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 10</span><span class="btime">5:10</span><span class="bwhat">the contract</span></div>
+    <div class="say">
+      <p>So here's my system's contract — it's called <em>route-or-certify</em>, and everything else in this video exists to serve it.</p>
+      <p>Every run ends in exactly one of two states. Door one: a complete routing. Every net, fully legal, one hundred percent. Door two: a <em>certificate</em> — a small witness object that proves no legal routing exists. For anyone. Ever. And there is no third door — structurally. The type system doesn't have a shrug in it.</p>
+      <p>Kitchen version: either the entire menu goes out tonight, or you get a signed note proving the dish was impossible with this pantry. "You ordered soufflé. There are no eggs. Here's the inventory sheet." Not an excuse — an inventory.</p>
+    </div>
+    <div class="draw">FIG 7: board → router → two doors. Tap the empty space between them: "no third door."</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 7</span>
+    <svg viewBox="0 0 460 175">
+      <defs>
+        <marker id="fwW" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f2f2ee"/></marker>
+        <marker id="fwG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#71cf6d"/></marker>
+        <marker id="fwP" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ff6d9d"/></marker>
+      </defs>
+      <rect x="18" y="62" width="96" height="50" rx="8" fill="none" stroke="#f2f2ee" stroke-width="2.5"/>
+      <text x="66" y="92" fill="#f2f2ee" font-size="14" text-anchor="middle">board</text>
+      <path d="M114 87 H 166" stroke="#f2f2ee" stroke-width="2.5" marker-end="url(#fwW)"/>
+      <rect x="170" y="62" width="100" height="50" rx="8" fill="none" stroke="#b197fc" stroke-width="2.5"/>
+      <text x="220" y="92" fill="#b197fc" font-size="14" text-anchor="middle">my router</text>
+      <path d="M270 80 C 298 62, 308 52, 328 44" stroke="#71cf6d" stroke-width="2.5" fill="none" marker-end="url(#fwG)"/>
+      <path d="M270 96 C 298 114, 308 124, 328 132" stroke="#ff6d9d" stroke-width="2.5" fill="none" marker-end="url(#fwP)"/>
+      <rect x="334" y="18" width="112" height="44" rx="8" fill="none" stroke="#71cf6d" stroke-width="2.5"/>
+      <text x="390" y="38" fill="#71cf6d" font-size="13" text-anchor="middle">ROUTED 100%</text>
+      <text x="390" y="54" fill="#9aa5b1" font-size="11.5" text-anchor="middle">witness: the geometry</text>
+      <rect x="334" y="114" width="112" height="46" rx="8" fill="none" stroke="#ff6d9d" stroke-width="2.5"/>
+      <text x="390" y="134" fill="#ff6d9d" font-size="13" text-anchor="middle">CERTIFICATE</text>
+      <text x="390" y="150" fill="#9aa5b1" font-size="11.5" text-anchor="middle">witness: a cut + duals</text>
+      <circle cx="308" cy="86" r="15" fill="none" stroke="#ffd35c" stroke-width="2.5"/>
+      <line x1="318" y1="97" x2="330" y2="109" stroke="#ffd35c" stroke-width="2.5"/>
+      <text x="308" y="91" fill="#ffd35c" font-size="12" text-anchor="middle">✓</text>
+      <text x="288" y="170" fill="#ffd35c" font-size="12.5">independent checker validates BOTH witnesses</text>
+    </svg>
+    <figcaption>The two-door contract. You'll re-draw this tiny at the end — it's the thesis.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 11</span><span class="btime">6:00</span><span class="bwhat">certifying algorithms</span></div>
+    <div class="say">
+      <p>And you'll recognize the design pattern — this is <em>certifying algorithms</em>, the Mehlhorn school: don't try to verify the program, make every <em>output</em> travel with a witness that a small, dumb, independent checker can validate. My checker shares essentially no code with the router. It re-measures everything from raw board geometry. It's a health inspector who lives in my kitchen — permanently — and I hired him <em>on purpose</em>. Nothing leaves the pass until he's tasted it. If the router ever lies, he catches it.</p>
+    </div>
+    <div class="pron">Mehlhorn = <b>MAIL-horn</b> — cite him if it feels natural; "certifying algorithms" alone will land.</div>
+    <div class="draw">Add the yellow magnifying-glass circle to FIG 7 between router and doors: "checker validates BOTH."</div>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 12</span><span class="btime">6:35</span><span class="bwhat">the cut proof</span></div>
+    <div class="say">
+      <p>Okay — but what does a proof of impossibility even look like? Simpler than you'd guess. In fact I'm gonna prove it with one line. Literally. One line.</p>
+      <p>Blocked region above, blocked region below, a channel between them, four nets that must get from the left side to the right. Draw <em>any</em> line across the channel. Claim: in any legal routing — any router, any cleverness — every one of those nets crosses this line. That's just topology; the endpoints are separated by it.</p>
+      <p>And each crossing <em>eats</em> room on the line: its width, plus clearance to its neighbor. Stack up everything the crossings eat — the <em>demand</em>. The line only has so much free length — the <em>capacity</em>. Demand exceeds capacity? Done. Impossible. Forever — not "until the next software update." Forever. And verifying that proof means measuring one line and adding five numbers. You never have to trust a single line of my code.</p>
+    </div>
+    <div class="draw">FIG 8: hatched blobs → four traces → red dashed cut → then build the stacked bar block by block: "width... gap... width... gap." Then the demand card, speaking the green line.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 8</span>
+    <svg viewBox="0 0 460 260">
+      <defs>
+        <pattern id="hatchA" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#5a6673" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <rect x="120" y="10" width="220" height="52" fill="url(#hatchA)" stroke="#8b98a5" stroke-width="2"/>
+      <rect x="120" y="152" width="220" height="54" fill="url(#hatchA)" stroke="#8b98a5" stroke-width="2"/>
+      <text x="230" y="40" fill="#9aa5b1" font-size="13" text-anchor="middle">blocked</text>
+      <text x="230" y="183" fill="#9aa5b1" font-size="13" text-anchor="middle">blocked</text>
+      <g stroke-width="7" fill="none" stroke-linecap="round">
+        <path d="M20 80 H 440" stroke="#ffd35c"/>
+        <path d="M20 100 H 440" stroke="#53d1e0"/>
+        <path d="M20 120 H 440" stroke="#71cf6d"/>
+        <path d="M20 140 H 440" stroke="#ff6d9d"/>
+      </g>
+      <line x1="230" y1="66" x2="230" y2="148" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="240" y="76" fill="#ff6b6b" font-size="14">the cut, C</text>
+      <g transform="translate(20,226)">
+        <line x1="0" y1="-8" x2="300" y2="-8" stroke="#f2f2ee" stroke-width="1.5"/>
+        <line x1="300" y1="-14" x2="300" y2="-2" stroke="#ff6b6b" stroke-width="2.5"/>
+        <text x="306" y="-12" fill="#9aa5b1" font-size="11.5">capacity |C|</text>
+        <rect x="0" y="0" width="66" height="16" fill="#ffd35c"/>
+        <rect x="66" y="0" width="24" height="16" fill="#3a4351"/>
+        <rect x="90" y="0" width="56" height="16" fill="#53d1e0"/>
+        <rect x="146" y="0" width="24" height="16" fill="#3a4351"/>
+        <rect x="170" y="0" width="62" height="16" fill="#71cf6d"/>
+        <rect x="232" y="0" width="24" height="16" fill="#3a4351"/>
+        <rect x="256" y="0" width="60" height="16" fill="#ff6d9d"/>
+        <text x="330" y="13" fill="#ff6b6b" font-size="14" font-weight="700">overflow ⇒ UNSAT</text>
+      </g>
+    </svg>
+    <figcaption>The one-line proof. Necessity is pure topology — say that word.</figcaption>
+  </figure>
+
+  <div class="sym">
+    <div class="big">dem(<i>C</i>) = Σ<i>w</i><sub>i</sub> + Σ gaps + walls &nbsp;&gt;&nbsp; |<i>C</i>| &nbsp;⇒&nbsp; infeasible</div>
+    <div class="read">"Demand of the cut — the widths, plus the gaps, plus the wall margins — exceeds the cut's free length. Which means: infeasible. For everyone. Forever."</div>
+    <code>\mathrm{dem}(C)=\textstyle\sum_i w_i+\sum\text{gaps}+\text{walls} > |C| \Rightarrow \text{UNSAT}</code>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 13</span><span class="btime">7:25</span><span class="bwhat">duality prices the fix</span></div>
+    <div class="say">
+      <p>Now the twist that makes it useful and not just correct: the same math that proves it impossible also <em>prices the fix</em>. Infeasibility detection runs through an LP whose Farkas certificate <em>is</em> the cut — and the dual variables are shadow prices. Lambda — like lamb, only with more math and less mint jelly. So the certificate ships with an actual repair menu: widen this channel by point-nine millimeters at this marginal cost; move that connector at that cost. Real numbers from a real emitted certificate: demand two-point-two millimeters, capacity one-point-three, deficit zero-point-nine.</p>
+      <p>And one detail for the connoisseur: when the dual is degenerate the prices aren't unique — so the system reports <em>interval</em> prices, not fake point estimates. It refuses to pretend precision it doesn't have. Honestly? Knowing what it doesn't know is the entire personality of this project.</p>
+    </div>
+    <div class="pron">Farkas = <b>FAR-kush</b> (FAR-kus fine) · lambda = <b>LAM-duh</b>. "Shadow price" — use the term.</div>
+  </div>
+
+  <div class="sym">
+    <div class="big">price = <i>λ</i> · Δ , &nbsp; <i>λ</i> ≥ 0 &nbsp;·&nbsp; degenerate dual ⇒ [<i>λ</i><sub>lo</sub>, <i>λ</i><sub>hi</sub>]</div>
+    <div class="read">"Price equals lambda times delta — lambda's the shadow price from the Farkas certificate. And a degenerate dual gives you an interval, not a lie."</div>
+    <code>\text{price}=\lambda\cdot\Delta,\ \lambda\ge 0;\ \text{degeneracy}\Rightarrow[\lambda_{lo},\lambda_{hi}]</code>
+  </div>
+</section>
+
+<!-- ================================================================ S4 -->
+<section class="seg" id="s4">
+  <div class="seghead"><span class="chip">8:10 – 10:40</span><h2>Segment 4 — The pair trap: rules that don't chain</h2><span class="wc">~420 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 14</span><span class="btime">8:10</span><span class="bwhat">the trap</span></div>
+    <div class="say">
+      <p>Now — that demand number is doing certificate duty, so it has to be <em>exactly</em> right. And here's where the obvious computation is wrong in a way I find genuinely delicious.</p>
+      <p>Obvious approach: the crossings sit along the cut in some order, so stack them like plates on the pass. Width, gap, width, gap — sum consecutive neighbors. Feels airtight. Every intuitive mental model does this. Mine did too. It's wrong.</p>
+      <p>Remember the raw-chicken rule? Here's the payoff. Three nets crossing a four-millimeter slot: A is 0.6 wide, B is 0.3, C is 0.5. Neighbor clearances, small: 0.2 and 0.2. But A and C are both high-voltage, and the rule for <em>that specific pair</em> is a full millimeter. Chicken and salad: the potatoes can sit next to either one all day — chicken and salad need distance <em>from each other</em>. The clearance relation is <em>non-transitive</em>. The rules don't chain. And any model that only looks at neighbors is structurally blind to it.</p>
+    </div>
+    <div class="pron">non-transitive = <b>non-TRAN-zih-tiv</b> — then cash it out: "the rules don't chain."</div>
+    <div class="draw">FIG 9: number line 0→4, ticks A B C, gray gap-arcs above, the big red s(A,C)=1.0 arc below — draw that one slow. C at its naive 1.75 with a dashed ghost at 2.05.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 9</span>
+    <svg viewBox="0 0 460 210">
+      <line x1="30" y1="60" x2="430" y2="60" stroke="#f2f2ee" stroke-width="2"/>
+      <line x1="30" y1="50" x2="30" y2="70" stroke="#f2f2ee" stroke-width="2"/>
+      <line x1="430" y1="50" x2="430" y2="70" stroke="#f2f2ee" stroke-width="2"/>
+      <text x="30" y="42" fill="#9aa5b1" font-size="12">0</text>
+      <text x="414" y="42" fill="#9aa5b1" font-size="12">4.0 mm</text>
+      <g stroke-linecap="round">
+        <line x1="80" y1="60" x2="80" y2="60" stroke="#ffd35c" stroke-width="26"/>
+        <line x1="145" y1="60" x2="145" y2="60" stroke="#53d1e0" stroke-width="14"/>
+        <line x1="205" y1="60" x2="205" y2="60" stroke="#71cf6d" stroke-width="22"/>
+      </g>
+      <text x="80" y="97" fill="#ffd35c" font-size="15" text-anchor="middle">A  0.6</text>
+      <text x="145" y="97" fill="#53d1e0" font-size="15" text-anchor="middle">B  0.3</text>
+      <text x="205" y="97" fill="#71cf6d" font-size="15" text-anchor="middle">C  0.5</text>
+      <path d="M80 32 Q 112 14 145 32" fill="none" stroke="#9aa5b1" stroke-width="1.6"/>
+      <path d="M145 32 Q 175 14 205 32" fill="none" stroke="#9aa5b1" stroke-width="1.6"/>
+      <text x="112" y="26" fill="#9aa5b1" font-size="12">0.2</text>
+      <text x="175" y="26" fill="#9aa5b1" font-size="12">0.2</text>
+      <path d="M80 118 Q 142 152 205 118" fill="none" stroke="#ff6b6b" stroke-width="2.4"/>
+      <text x="142" y="156" fill="#ff6b6b" font-size="13.5">s(A,C) = 1.0 — the pair rule</text>
+      <g stroke="#71cf6d" stroke-width="2" fill="none">
+        <path d="M216 60 L 235 60" stroke-dasharray="4 4"/>
+      </g>
+      <circle cx="235" cy="60" r="11" fill="none" stroke="#71cf6d" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="258" y="52" fill="#71cf6d" font-size="12.5">truth: 2.05</text>
+      <text x="230" y="196" fill="#f2f2ee" font-size="14" text-anchor="middle">the shelf puts C at 1.75 — looks fine, isn't</text>
+    </svg>
+    <figcaption>Every number on this canvas is checkable by hand — that's the flex.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 15</span><span class="btime">9:10</span><span class="bwhat">fail, then fix</span></div>
+    <div class="say">
+      <p>Run the shelf: A lands at 0.5, B at 1.15, C at 1.75. Every neighbor's happy. Now check the pair the shelf never examined — C minus A is 1.25. Required: half of A, half of C, plus the pair rule — 1.55. <em>Violated.</em> The shelf just cross-contaminated the board and smiled doing it. And a certificate computed this way would be a false proof — a clean inspection sticker on a dirty kitchen. Worse than no proof at all.</p>
+      <p>The honest formulation — and you'll recognize it instantly — is a difference-constraint system: positions x-i along the cut, and for <em>every</em> pair, x-j minus x-i at least D-of-i-j. Feasibility of a difference-constraint system is a shortest-path fact; in this orientation the tight packing is the <em>longest path</em> through the constraint DAG. Bellman, basically. All pairs, order k-squared, exact integer arithmetic.</p>
+      <p>Trace it: wall to A, 0.50. A straight to C — 1.55 — beats the detour through B at 1.25. C to wall, 0.45. Demand: <em>2.5 millimeters</em>, and C truly belongs at 2.05. Bonus: crank the A-C rule to three, demand hits 4.5 against capacity 4.0 — instant certificate, and it <em>names A and C</em>. The proof doesn't just fail you. It snitches. Politely. With coordinates.</p>
+    </div>
+    <div class="pron">Practice <b>"x-j minus x-i is at least D-of-i-j"</b> until smooth. "Bellman" is a one-word flex — use it once.</div>
+    <div class="draw">FIG 10: five nodes, gray neighbor edges, thick green longest path with the 1.55 edge swooping under, then the sum. Then both formula cards.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 10</span>
+    <svg viewBox="0 0 460 190">
+      <g fill="none" stroke-width="2.5">
+        <circle cx="50" cy="110" r="22" stroke="#8b98a5"/>
+        <circle cx="150" cy="50" r="22" stroke="#ffd35c"/>
+        <circle cx="240" cy="50" r="22" stroke="#53d1e0"/>
+        <circle cx="330" cy="50" r="22" stroke="#71cf6d"/>
+        <circle cx="410" cy="110" r="22" stroke="#8b98a5"/>
+      </g>
+      <text x="50" y="115" fill="#8b98a5" font-size="13" text-anchor="middle">wall</text>
+      <text x="150" y="55" fill="#ffd35c" font-size="15" text-anchor="middle">A</text>
+      <text x="240" y="55" fill="#53d1e0" font-size="15" text-anchor="middle">B</text>
+      <text x="330" y="55" fill="#71cf6d" font-size="15" text-anchor="middle">C</text>
+      <text x="410" y="115" fill="#8b98a5" font-size="13" text-anchor="middle">wall</text>
+      <g stroke="#9aa5b1" stroke-width="1.8" fill="none">
+        <path d="M172 50 H 218"/><path d="M262 50 H 308"/>
+      </g>
+      <text x="195" y="42" fill="#9aa5b1" font-size="12.5" text-anchor="middle">0.65</text>
+      <text x="285" y="42" fill="#9aa5b1" font-size="12.5" text-anchor="middle">0.60</text>
+      <g stroke="#71cf6d" stroke-width="3.5" fill="none">
+        <path d="M68 96 L 132 62"/>
+        <path d="M162 68 Q 240 140 318 68"/>
+        <path d="M348 62 L 394 97"/>
+      </g>
+      <text x="88" y="66" fill="#71cf6d" font-size="12.5">0.50</text>
+      <text x="240" y="120" fill="#71cf6d" font-size="14" font-weight="700" text-anchor="middle">1.55 — dominates</text>
+      <text x="386" y="66" fill="#71cf6d" font-size="12.5">0.45</text>
+      <text x="230" y="172" fill="#71cf6d" font-size="15" text-anchor="middle">longest path: 0.50 + 1.55 + 0.45 = <tspan font-weight="700">2.5 mm ✓</tspan></text>
+    </svg>
+    <figcaption>Difference constraints → longest path. Finger-trace the green route before writing the sum.</figcaption>
+  </figure>
+
+  <div class="sym">
+    <div class="big"><i>x</i><sub>j</sub> − <i>x</i><sub>i</sub> ≥ D(i,j) = <span class="frac"><span><i>w</i><sub>i</sub>+<i>w</i><sub>j</sub></span><span>2</span></span> + <i>s</i><sub>ij</sub> &nbsp; ∀ i&lt;j</div>
+    <div class="read">"For every pair — not just neighbors — x-j minus x-i is at least D-of-i-j: half the widths plus the pair clearance."</div>
+    <code>x_j-x_i\ge D(i,j)=\tfrac{w_i+w_j}{2}+s_{ij}\ \ \forall i<j</code>
+  </div>
+  <div class="sym">
+    <div class="big">dem = longest path in the constraint DAG &nbsp;(O(k²), exact ints)</div>
+    <div class="read">"Demand is the longest path through the constraint DAG — order k-squared, exact integers. And the checker rebuilds this same DAG independently, every time."</div>
+    <code>\mathrm{dem}=\max_{\text{chains}}\sum D</code>
+  </div>
+</section>
+
+<!-- ================================================================ S5 -->
+<section class="seg" id="s5">
+  <div class="seghead"><span class="chip">10:40 – 13:20</span><h2>Segment 5 — The theorem we broke, and the farfalle that broke it</h2><span class="wc">~430 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 16</span><span class="btime">10:40</span><span class="bwhat">setup</span></div>
+    <div class="say">
+      <p>Now the part I suspect you'll enjoy most, because it's a negative result with a happy ending: we proved a theorem, audited it, shipped it — and then falsified it ourselves. And the repair is prettier than the original.</p>
+      <p>Context: when this router turns corners, it doesn't zigzag — it sweeps circular arcs around corner points. Several traces turning together become concentric arcs. Lanes on a running track. Which is lovely, because "is this geometry legal" turns into arithmetic about radii. We had a realization theorem: a list of local, per-corner, case-by-case separation checks, claimed sufficient for global legality. It survived review. The audit flagged it — in writing — as the weakest link in the chain. Foreshadowing.</p>
+    </div>
+    <div class="pron">concentric = <b>kun-SEN-trik</b> · realization = <b>ree-uh-lih-ZAY-shun</b>.</div>
+    <div class="draw">FIG 11: triangle, two nested arcs hugging its corner, white dot at the center.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 11</span>
+    <svg viewBox="0 0 460 140">
+      <path d="M40 122 L 130 20 L 215 122 Z" fill="none" stroke="#8b98a5" stroke-width="2"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M92 122 A 52 52 0 0 1 40 70" stroke="#ffd35c" stroke-width="6"/>
+        <path d="M72 122 A 32 32 0 0 1 40 90" stroke="#53d1e0" stroke-width="6"/>
+      </g>
+      <circle cx="40" cy="122" r="3" fill="#f2f2ee"/>
+      <text x="240" y="58" fill="#f2f2ee" font-size="14">corner turning = nested arcs</text>
+      <text x="240" y="82" fill="#9aa5b1" font-size="13">legality ⇒ statements about radii</text>
+    </svg>
+    <figcaption>The constructive family: corner-centered arcs.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 17</span><span class="btime">11:25</span><span class="bwhat">the counterexample</span></div>
+    <div class="say">
+      <p>The counterexample: two triangles sharing exactly one vertex. A bowtie. Yes — like the pasta. This theorem got taken down by a farfalle.</p>
+      <p>Left triangle: an arc, radius 1.3. Mirror it on the right. Required separation between these two nets: 0.8. Now — every hypothesis of the old theorem <em>holds</em>. All of them. The binding one evaluates to 1.3 against 1.3741. Satisfied, with room to spare.</p>
+      <p>And the actual distance between the two arcs, where they sweep past that shared vertex? <em>0.6.</em> Point six is less than point eight. The theorem is false.</p>
+      <p>The diagnosis is the transferable lesson: the violation lives in a little region that belongs to <em>neither</em> triangle — so a case analysis indexed by triangles structurally cannot see it. The case enumeration didn't have a bug. The case enumeration <em>was</em> the bug.</p>
+    </div>
+    <div class="draw">FIG 12, in order: triangles meeting at the dot → yellow arc, pink arc → measure the red gap, write "0.6 &lt; 0.8". One full beat of silence. Dashed disks wait for the next beat.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 12</span>
+    <svg viewBox="0 0 460 300">
+      <path d="M166 112 L 230 100 L 166 260 Z" fill="none" stroke="#8b98a5" stroke-width="2"/>
+      <path d="M294 112 L 230 100 L 294 260 Z" fill="none" stroke="#8b98a5" stroke-width="2"/>
+      <circle cx="230" cy="100" r="3.5" fill="#f2f2ee"/>
+      <text x="230" y="88" fill="#9aa5b1" font-size="12" text-anchor="middle">shared vertex</text>
+      <circle cx="166" cy="112" r="3" fill="#ffd35c"/>
+      <circle cx="294" cy="112" r="3" fill="#ff6d9d"/>
+      <g fill="none" stroke-linecap="round" stroke-width="6">
+        <path d="M209 71 A 52 52 0 0 1 179 161" stroke="#ffd35c"/>
+        <path d="M251 71 A 52 52 0 0 0 281 161" stroke="#ff6d9d"/>
+      </g>
+      <line x1="218" y1="112" x2="242" y2="112" stroke="#ff6b6b" stroke-width="2.5"/>
+      <line x1="218" y1="106" x2="218" y2="118" stroke="#ff6b6b" stroke-width="2"/>
+      <line x1="242" y1="106" x2="242" y2="118" stroke="#ff6b6b" stroke-width="2"/>
+      <text x="230" y="134" fill="#ff6b6b" font-size="14" text-anchor="middle" font-weight="700">0.6 &lt; 0.8 ✗</text>
+      <circle cx="166" cy="112" r="52" fill="none" stroke="#ffd35c" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <circle cx="294" cy="112" r="52" fill="none" stroke="#ff6d9d" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <line x1="166" y1="282" x2="294" y2="282" stroke="#f2f2ee" stroke-width="1.6"/>
+      <line x1="166" y1="276" x2="166" y2="288" stroke="#f2f2ee" stroke-width="1.6"/>
+      <line x1="294" y1="276" x2="294" y2="288" stroke="#f2f2ee" stroke-width="1.6"/>
+      <text x="230" y="277" fill="#f2f2ee" font-size="13" text-anchor="middle">corner distance = 3.2</text>
+      <text x="60" y="34" fill="#ffd35c" font-size="14">every hypothesis holds (1.3 ≤ 1.3741 ✓)</text>
+      <text x="230" y="299" fill="#71cf6d" font-size="14" text-anchor="middle" font-weight="600">disk invariant: 1.3 + 1.3 + 0.8 = 3.4 &gt; 3.2 ⇒ refused ✓</text>
+    </svg>
+    <figcaption>Drawn to true scale — arcs r = 1.3, centers 3.2 apart, so the on-screen gap really is 0.6.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 18</span><span class="btime">12:25</span><span class="bwhat">the repair</span></div>
+    <div class="say">
+      <p>And the repair is beautiful because it's <em>dumber</em> than what it replaced. Forget the case zoo. Every arc is confined to a disk about its own corner — radius R-hat, arc radius plus half the width. Then demand one thing, globally, for <em>every pair of arcs on the board</em>, neighbors or strangers: the two R-hats plus the clearance fit inside the corner distance. Triangle inequality does the rest — if the disks plus clearance fit, the contents fit. Containment. No cases. No exceptions.</p>
+      <p>On the bowtie: 1.3 plus 1.3 plus 0.8 is 3.4, against corner distance 3.2. Refused. Correctly. First try.</p>
+      <p>Two things to savor. One — the moral, now literally a law in the codebase: closed global invariants beat case analyses. Checklists leak; invariants don't. Two — that bowtie is <em>hash-pinned in CI</em>. Every build, forever, re-runs it, and if it ever passes, the build fails. The falsification became part of the software's immune system. I think that's the coolest sentence in this video.</p>
+    </div>
+    <div class="pron">invariant = <b>in-VAIR-ee-int</b>. "Hash-pinned in CI" — say it exactly like that.</div>
+    <div class="draw">Trace the dashed disks on FIG 12, write the green arithmetic. Then FIG 13 small in a corner: leaky checklist vs one circle. Then the R̂ card.</div>
+  </div>
+
+  <div class="sym">
+    <div class="big"><i>R̂</i> = <i>r</i> + <span class="frac"><span><i>w</i></span><span>2</span></span> &nbsp;·&nbsp; <i>R̂</i><sub>1</sub> + <i>R̂</i><sub>2</sub> + <i>s</i> ≤ ‖<i>v</i><sub>1</sub> − <i>v</i><sub>2</sub>‖ &nbsp; ∀ pairs</div>
+    <div class="read">"R-hat is radius plus half-width. R-hat-one plus R-hat-two plus clearance, at most the distance between corners. Every pair. Containment does the rest."</div>
+    <code>\hat R=r+\tfrac{w}{2};\quad \hat R_1+\hat R_2+s\le\lVert v_1-v_2\rVert\ \forall\,\text{pairs}</code>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 13</span>
+    <svg viewBox="0 0 460 110">
+      <g transform="translate(30,12)">
+        <g fill="none" stroke="#9aa5b1" stroke-width="1.8">
+          <rect x="0" y="0" width="34" height="26" rx="4"/><rect x="42" y="0" width="34" height="26" rx="4"/>
+          <rect x="84" y="0" width="34" height="26" rx="4"/><rect x="0" y="34" width="34" height="26" rx="4"/>
+          <rect x="42" y="34" width="34" height="26" rx="4"/><rect x="84" y="34" width="34" height="26" rx="4"/>
+        </g>
+        <g fill="#71cf6d" font-size="15" text-anchor="middle">
+          <text x="17" y="18">✓</text><text x="59" y="18">✓</text><text x="101" y="18">✓</text>
+          <text x="17" y="52">✓</text><text x="101" y="52">✓</text>
+        </g>
+        <text x="59" y="52" fill="#ff6b6b" font-size="15" text-anchor="middle">?!</text>
+        <text x="59" y="86" fill="#9aa5b1" font-size="12.5" text-anchor="middle">checklists leak</text>
+      </g>
+      <text x="230" y="55" fill="#f2f2ee" font-size="20" text-anchor="middle">vs</text>
+      <g transform="translate(300,12)">
+        <circle cx="60" cy="30" r="29" fill="none" stroke="#b197fc" stroke-width="2.5"/>
+        <text x="60" y="35" fill="#b197fc" font-size="13" text-anchor="middle">one invariant</text>
+        <text x="60" y="86" fill="#9aa5b1" font-size="12.5" text-anchor="middle">invariants don't</text>
+      </g>
+    </svg>
+    <figcaption>The moral as a doodle — draw it while delivering the "law" line.</figcaption>
+  </figure>
+</section>
+
+<!-- ================================================================ S6 -->
+<section class="seg" id="s6">
+  <div class="seghead"><span class="chip">13:20 – 16:30</span><h2>Segment 6 — Widths are decisions, and the convexity that saves us</h2><span class="wc">~520 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 19</span><span class="btime">13:20</span><span class="bwhat">width is physics</span></div>
+    <div class="say">
+      <p>Last theorem — and it's the one I genuinely believe is new.</p>
+      <p>So far, trace width was a given. But width is <em>physics</em>. A power trace hauling two amps has a thermal floor — too thin and it sears itself, and not in the good, brown-butter way. A fast signal needs a specific width for its impedance target — resistance's frequency-aware cousin — with a tolerance window around it. So each width lives in a box: an interval of legal values. Widths aren't facts. They're <em>decisions</em>.</p>
+      <p>And every tool on the market takes that freedom and throws it away: pick all the widths first — nominal, mid-window — then route. Portion sizes decided before anyone's seen a plate. That's not just inelegant. It's provably weaker, and here's a two-net proof.</p>
+    </div>
+    <div class="pron">impedance = <b>im-PEE-dens</b> — the "cousin" gloss is a half-second refresher, keep moving.</div>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 20</span><span class="btime">14:05</span><span class="bwhat">strict domination</span></div>
+    <div class="say">
+      <p>Channel capacity: exactly ten. Net one's window: four to six. Net two: must be six, no choice. Width-first picks net one's nominal — five. Five plus six is eleven. Eleven does not fit in ten. I checked. Twice. So width-first declares the board <em>impossible</em> — and it's wrong! Four is right there in the window, perfectly legal, and four plus six is ten. Exact fit.</p>
+      <p>Same board. Same rules. The feasible set of the joint problem strictly contains everything width-first can ever reach — there are boards only joint optimization can solve. That's strict domination, in one picture.</p>
+    </div>
+    <div class="draw">FIG 14: left stack overflowing the dashed rim in red, right stack flush in green. Labels: "widths first" / "decided together".</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 14</span>
+    <svg viewBox="0 0 460 205">
+      <g transform="translate(50,0)">
+        <rect x="0" y="30" width="120" height="130" fill="none" stroke="#8b98a5" stroke-width="2.5"/>
+        <rect x="6" y="82" width="108" height="78" fill="#ffd35c" opacity="0.9"/>
+        <rect x="6" y="17" width="108" height="65" fill="#53d1e0" opacity="0.9"/>
+        <line x1="-8" y1="30" x2="128" y2="30" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="60" y="126" fill="#20242a" font-size="17" text-anchor="middle" font-weight="700">6</text>
+        <text x="60" y="55" fill="#20242a" font-size="17" text-anchor="middle" font-weight="700">5</text>
+        <text x="60" y="12" fill="#ff6b6b" font-size="14" text-anchor="middle" font-weight="700">11 &gt; 10 ✗</text>
+        <text x="60" y="180" fill="#9aa5b1" font-size="13" text-anchor="middle">widths first</text>
+      </g>
+      <g transform="translate(290,0)">
+        <rect x="0" y="30" width="120" height="130" fill="none" stroke="#8b98a5" stroke-width="2.5"/>
+        <rect x="6" y="82" width="108" height="78" fill="#ffd35c" opacity="0.9"/>
+        <rect x="6" y="30" width="108" height="52" fill="#53d1e0" opacity="0.9"/>
+        <text x="60" y="126" fill="#20242a" font-size="17" text-anchor="middle" font-weight="700">6</text>
+        <text x="60" y="60" fill="#20242a" font-size="17" text-anchor="middle" font-weight="700">4</text>
+        <text x="60" y="18" fill="#71cf6d" font-size="14" text-anchor="middle" font-weight="700">10 = 10 ✓</text>
+        <text x="60" y="180" fill="#9aa5b1" font-size="13" text-anchor="middle">decided together</text>
+      </g>
+      <text x="230" y="90" fill="#f2f2ee" font-size="14" text-anchor="middle">channel</text>
+      <text x="230" y="110" fill="#f2f2ee" font-size="14" text-anchor="middle">holds 10</text>
+      <text x="230" y="140" fill="#9aa5b1" font-size="12.5" text-anchor="middle">net 1's window: [4, 6]</text>
+    </svg>
+    <figcaption>DOMINATE-1. Identical board — only the width decision differs.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 21</span><span class="btime">14:45</span><span class="bwhat">the objection</span></div>
+    <div class="say">
+      <p>Now the obvious objection, and it's the reason nobody does this: couple widths to geometry and everything touches everything. Widen one trace, paths swing wider, other clearances move. That smells like an ugly non-convex mess — and if it <em>were</em> non-convex, the skepticism would be completely fair. Local search in that soup proves nothing.</p>
+      <p>Here's the theorem that says the soup is actually a consommé. Fix the topology — the homotopy class of each route — and ask: how does the length of the taut, pulled-tight path depend on the clearance radii it has to respect?</p>
+    </div>
+    <div class="pron">homotopy = <b>huh-MOT-uh-pee</b>. And "consommé" — you, of all people, get to make that joke.</div>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 22</span><span class="btime">15:10</span><span class="bwhat">the derivative is an angle</span></div>
+    <div class="say">
+      <p>First derivative. Grow one wrap circle by a tiny dee-r. The taut path is tangent in, wraps, tangent out — dough around a rolling pin, same picture. And tangency is <em>exactly</em> the condition that kills the first-order change of the straight parts. This is the envelope theorem wearing an apron. The only thing that grows is the wrapped arc: wrap angle, times dee-r.</p>
+      <p>Say it slowly, because it's absurd and true: the derivative of the path's length, with respect to the radius, <em>is the wrap angle</em>. Phi. A visible, physical angle is the exact gradient. For free. No computation.</p>
+    </div>
+    <div class="pron">phi = <b>FY</b> · envelope = <b>ON-vel-ohp</b> — name the theorem out loud; it's the fastest proof of rigor.</div>
+    <div class="draw">FIG 15: circle, belt with true tangents, pink wrap-angle arc labeled Φ, dashed grown circle. Tap the arc: "only this grows." Then the ∂L/∂R card.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 15</span>
+    <svg viewBox="0 0 460 235">
+      <circle cx="230" cy="118" r="52" fill="none" stroke="#8b98a5" stroke-width="2.5"/>
+      <circle cx="230" cy="118" r="68" fill="none" stroke="#9aa5b1" stroke-width="1.4" stroke-dasharray="5 6"/>
+      <circle cx="230" cy="118" r="3" fill="#f2f2ee"/>
+      <g stroke="#ffd35c" stroke-width="5" fill="none" stroke-linecap="round">
+        <line x1="63" y1="211" x2="193" y2="81"/>
+        <path d="M193 81 A 52 52 0 0 1 267 81"/>
+        <line x1="267" y1="81" x2="397" y2="211"/>
+      </g>
+      <path d="M186 74 A 62 62 0 0 1 274 74" fill="none" stroke="#ff6d9d" stroke-width="2.4"/>
+      <text x="230" y="48" fill="#ff6d9d" font-size="16" text-anchor="middle" font-style="italic">Φ — wrap angle</text>
+      <text x="292" y="140" fill="#9aa5b1" font-size="13">r → r + dr</text>
+      <text x="120" y="126" fill="#f2f2ee" font-size="13" text-anchor="end">tangency ⇒ no 1st-order change</text>
+      <text x="230" y="228" fill="#9aa5b1" font-size="12.5" text-anchor="middle">δL = Φ · dr — the envelope theorem, in one picture</text>
+    </svg>
+    <figcaption>True tangent lines — they touch at exactly one point each. The whole proof is this picture.</figcaption>
+  </figure>
+
+  <div class="sym">
+    <div class="big"><span class="frac"><span>∂<i>L</i></span><span>∂<i>R</i><sub>v</sub></span></span> = <i>Φ</i><sub>v</sub></div>
+    <div class="read">"The derivative of taut length with respect to the radius... is the wrap angle. The gradient is an angle you can see."</div>
+    <code>\frac{\partial L}{\partial R_v}=\Phi_v</code>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 23</span><span class="btime">15:45</span><span class="bwhat">the Hessian</span></div>
+    <div class="say">
+      <p>Second derivative — the part I'd frame and hang on the wall. The Hessian comes out in closed form: a sum over the tangent chords of one-over-t-j — chord lengths, so positive — times u-j, u-j-transpose. Positive weights on rank-one squares. That's positive semidefinite <em>by inspection</em> — it can no more go negative than you can un-salt a soup. L is convex.</p>
+      <p>And one more detail for the connoisseur: L stays continuously differentiable even as the contact structure changes — because wraps are born and die at wrap angle <em>zero</em>. The combinatorics jumps; the gradient doesn't. Convex, C-one, with exact gradients read off the geometry: joint width-and-route optimization becomes a clean convex subproblem. Mixing bowl, not muffin tin — drop the marble anywhere, it finds the one bottom, every time, with a certificate when it gets there.</p>
+    </div>
+    <div class="pron">Hessian = <b>HESH-in</b> · semidefinite = <b>sem-ee-DEF-in-it</b> · "C-one" = <b>"see-one — continuously differentiable."</b></div>
+    <div class="draw">Write the Hessian card pointing: "positive... times a square." Then FIG 16: muffin-tin curve vs mixing-bowl curve.</div>
+  </div>
+
+  <div class="sym">
+    <div class="big">∇²<i>L</i> = Σ<sub>j</sub> <span class="frac"><span>1</span><span><i>t</i><sub>j</sub></span></span> <i>u</i><sub>j</sub><i>u</i><sub>j</sub><sup>⊤</sup> ⪰ 0 &nbsp;⇒&nbsp; <i>L</i> convex (and C¹ across contact changes)</div>
+    <div class="read">"The Hessian is a sum over tangent chords: one-over-t-j times u-j u-j-transpose. Positive weights on rank-one squares — positive semidefinite by inspection. L is convex."</div>
+    <code>\nabla^2 L=\sum_j \tfrac{1}{t_j}u_j u_j^{\top}\succeq 0</code>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 16</span>
+    <svg viewBox="0 0 460 120">
+      <g transform="translate(20,10)">
+        <path d="M0 20 C 30 95, 70 100, 95 60 C 110 35, 130 40, 145 75 C 160 105, 190 95, 200 30" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+        <circle cx="122" cy="55" r="6" fill="#ff6b6b"/>
+        <text x="100" y="114" fill="#ff6b6b" font-size="12.5">muffin tin: stuck in the wrong cup</text>
+      </g>
+      <g transform="translate(255,10)">
+        <path d="M0 25 C 40 100, 150 100, 190 25" fill="none" stroke="#71cf6d" stroke-width="2.5"/>
+        <circle cx="95" cy="81" r="6" fill="#71cf6d"/>
+        <text x="95" y="114" fill="#71cf6d" font-size="12.5" text-anchor="middle">mixing bowl: one bottom, certified</text>
+      </g>
+    </svg>
+    <figcaption>Ten seconds of drawing; the payoff line rides on it.</figcaption>
+  </figure>
+</section>
+
+<!-- ================================================================ S7 -->
+<section class="seg" id="s7">
+  <div class="seghead"><span class="chip">16:30 – 19:00</span><h2>Segment 7 — The method, the table, the status</h2><span class="wc">~380 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 24</span><span class="btime">16:30</span><span class="bwhat">trust budget: zero</span></div>
+    <div class="say">
+      <p>Quick look at the method underneath, because theorems only matter if the implementation can't quietly betray them.</p>
+      <p>Every verdict that touches feasibility or a certificate runs in exact integer arithmetic — 128-bit, no epsilons, no floating point anywhere near a legality decision. It weighs; it does not eyeball. Floats exist only on the cost side, and any float-derived number that gets <em>reported</em> carries a directed-rounding enclosure — an interval guaranteed to bracket the truth. Runs are deterministic to the byte. Every provisional constant is <em>labeled</em> provisional in the output — the program distinguishes what it's proven from what it's assuming, as part of its answers. And the whole thing still gets audited by the health inspector.</p>
+      <p>The falsified theorem taught us the posture: assume the prover is fallible, and wire the paranoia into the artifact.</p>
+    </div>
+    <div class="draw">Write the stack as a column: <b>exact ints · enclosures · determinism · labeled assumptions · independent checker</b>. Box it. Title: <b>"trust budget: zero."</b></div>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 25</span><span class="btime">17:20</span><span class="bwhat">the table + claims</span></div>
+    <div class="say">
+      <p>Side by side, then — this is the whole video in six rows. A normal router ends with ninety-five percent and vibes; this one ends with a routing or a proof. Impossibility: undetectable there — the concept doesn't exist — a checkable witness here. Guidance: none, versus a dual-priced repair menu. Widths: frozen up front, versus jointly optimized inside a convexity theorem. Arithmetic: floating point versus exact. Verification: trusts itself, versus a checker that assumes the router lies.</p>
+      <p>And the four claims I'd defend as genuinely novel: certificates-plus-priced-repairs in an autorouter — certifying algorithms have simply never been brought to this domain. The convexity theorem, wrap angles as exact gradients — I can't find it in the literature. The falsified-and-repaired realization theorem, counterexample included — fields need their negative results published. And the trust architecture as a whole.</p>
+    </div>
+    <div class="draw">FIG 17: draw the table by hand, one row at a time, red column and green column, while saying that row. Give it the full minute — it's the thesis screen.</div>
+  </div>
+
+  <figure class="board fig"><span class="figtag">FIG 17</span>
+    <table class="vs">
+      <tr><th></th><th style="color:var(--red)">normal autorouter</th><th style="color:var(--green)">this one</th></tr>
+      <tr><td>a run ends with</td><td class="bad">"95% routed" 🤷</td><td class="good">routing — or proof</td></tr>
+      <tr><td>infeasibility</td><td class="bad">undetectable</td><td class="good">checkable witness</td></tr>
+      <tr><td>guidance</td><td class="bad">none</td><td class="good">dual-priced repairs (λ·Δ)</td></tr>
+      <tr><td>widths</td><td class="bad">frozen up front</td><td class="good">joint, convex, certified</td></tr>
+      <tr><td>arithmetic</td><td class="bad">floating point</td><td class="good">exact integers + enclosures</td></tr>
+      <tr><td>verification</td><td class="bad">trusts itself</td><td class="good">independent checker</td></tr>
+    </table>
+    <figcaption>The thesis, as a table. Don't write ahead of your voice.</figcaption>
+  </figure>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 26</span><span class="btime">18:30</span><span class="bwhat">status</span></div>
+    <div class="say">
+      <p>Where does it stand? It's <em>done — and it's benchmarking right now</em>. Twenty-plus boards in the suite, every single one either fully routed or certified infeasible, every result re-validated by the checker, byte-reproducible runs — and it's currently being measured head-to-head against the standard open-source autorouter. That comparison table is the last section the paper needs.</p>
+    </div>
+    <div class="draw">Re-draw FIG 7's two doors, tiny. Full circle.</div>
+  </div>
+</section>
+
+<!-- ================================================================ S8 -->
+<section class="seg" id="s8">
+  <div class="seghead"><span class="chip">19:00 – 20:00</span><h2>Segment 8 — Outro</h2><span class="wc">~140 words</span></div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 27</span><span class="btime">19:00</span><span class="bwhat">the sentence</span></div>
+    <div class="say">
+      <p>If one sentence survives this video, make it the project's actual design charge — the line every theorem here exists to serve:</p>
+    </div>
+    <div class="draw">Whole canvas, big letters, slow. Underline "prove." Then three full seconds of silence — trust the silence.</div>
+  </div>
+
+  <div class="sym">
+    <div class="big" style="font-size:25px">Route everything —<br>or <i>prove</i>, with an object anyone can check,<br>that nothing could.</div>
+    <div class="read">"Route everything — or prove, with an object anyone can check, that nothing could."</div>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 28</span><span class="btime">19:25</span><span class="bwhat">callback</span></div>
+    <div class="say">
+      <p>The maze routers gamble. This one does math in public. The cut, the constraint graph, the farfalle, the disks, the wrap angles — all of it exists to force one of two doors. No third door. No shrug.</p>
+    </div>
+  </div>
+
+  <div class="beat">
+    <div class="beathead"><span class="bnum">BEAT 29</span><span class="btime">19:45</span><span class="bwhat">close</span></div>
+    <div class="say">
+      <p>Benchmarks and the paper are next. If you wanna see how it holds up against the standard tools — stick around. See you in the next one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ CHEAT -->
+<div class="cheat" id="cheat">
+  <h2>One-board cheat sheet — the seven formulas + how to say them</h2>
+  <p style="color:var(--dim);font-size:13px">Practice till automatic. Everything else is drawing.</p>
+  <div class="grid">
+    <div class="sym"><div class="big">dem(<i>C</i>) ≤ |<i>C</i>|</div><div class="read">"demand of the cut is at most its free length"</div><code>\mathrm{dem}(C)\le|C|</code></div>
+    <div class="sym"><div class="big"><i>x</i><sub>j</sub> − <i>x</i><sub>i</sub> ≥ D(i,j)</div><div class="read">"x-j minus x-i is at least D-of-i-j — all pairs"</div><code>x_j-x_i\ge D(i,j)</code></div>
+    <div class="sym"><div class="big">D(i,j) = <span class="frac"><span><i>w</i><sub>i</sub>+<i>w</i><sub>j</sub></span><span>2</span></span> + <i>s</i><sub>ij</sub></div><div class="read">"half the widths plus the pair clearance"</div><code>D(i,j)=\tfrac{w_i+w_j}{2}+s_{ij}</code></div>
+    <div class="sym"><div class="big"><i>R̂</i><sub>1</sub> + <i>R̂</i><sub>2</sub> + <i>s</i> ≤ ‖<i>v</i><sub>1</sub>−<i>v</i><sub>2</sub>‖</div><div class="read">"R-hats plus clearance, at most the corner distance"</div><code>\hat R_1+\hat R_2+s\le\lVert v_1-v_2\rVert</code></div>
+    <div class="sym"><div class="big">∂<i>L</i>/∂<i>R</i><sub>v</sub> = <i>Φ</i><sub>v</sub></div><div class="read">"the derivative of length is the wrap angle — envelope theorem"</div><code>\frac{\partial L}{\partial R_v}=\Phi_v</code></div>
+    <div class="sym"><div class="big">∇²<i>L</i> = Σ (1/<i>t</i><sub>j</sub>) <i>u</i><sub>j</sub><i>u</i><sub>j</sub><sup>⊤</sup> ⪰ 0</div><div class="read">"positive weights on rank-one squares — PSD, so convex"</div><code>\nabla^2 L=\sum_j\tfrac{1}{t_j}u_ju_j^{\top}\succeq 0</code></div>
+    <div class="sym"><div class="big">price = <i>λ</i> · Δ , degeneracy ⇒ intervals</div><div class="read">"lambda times delta; degenerate duals give interval prices"</div><code>\text{price}=\lambda\cdot\Delta</code></div>
+  </div>
+  <div class="note" style="margin-top:14px"><b>Recording checklist:</b> water · beat list on a second screen · draw slower than feels right · one silent beat after every punchline number · flub a beat? re-record from that beat, not the segment.<br><br>
+  <b>The impress-moves, ranked</b> — land these six and the viewer is yours: "a SAT solver that never says UNSAT" (beats 2 &amp; 9) · the difference-constraint reveal (beat 15) · "the case enumeration <i>was</i> the bug" (beat 17) · "the envelope theorem wearing an apron" (beat 22) · "wraps are born and die at angle zero, so C¹" (beat 23) · "hash-pinned in CI" (beat 18).<br><br>
+  <b>The joke ledger</b> (all load-bearing, all deadpan): dumbwaiter (b4) · raw chicken (b5, pays off b14) · "not 'no problem,' I checked" (b6) · BFS in a hard hat (b7) · walk-in at midnight (b8) · chef's kiss/shrug (b9) · soufflé inventory (b10) · health inspector (b11) · one-line proof (b12) · lamb, less mint jelly (b13) · farfalle (b17) · brown butter (b19) · "I checked. Twice." (b20) · consommé (b21) · rolling pin + apron (b22) · un-salt a soup + mixing bowl vs muffin tin (b23).</div>
+</div>
+
+</div>
+</body>
+</html>

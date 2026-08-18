@@ -1,0 +1,32 @@
+[17:54:09] creating f5 venv + installing
+whisperx 3.7.4 requires torchaudio~=2.8.0, but you have torchaudio 2.6.0+cu124 which is incompatible.
+wsproto 1.3.2 requires h11<1,>=0.16.0, but you have h11 0.12.0 which is incompatible.
+xformers 0.0.23.post1 requires torch==2.1.2, but you have torch 2.6.0+cu124 which is incompatible.
+Successfully installed accelerate-1.14.0 annotated-doc-0.0.4 bitsandbytes-0.49.2 boto3-1.43.51 botocore-1.43.51 brotli-1.2.0 cached_path-1.8.10 click-8.4.2 datasets-5.0.0 dill-0.4.1 einx-0.4.3 ema_pytorch-0.7.9 encodec-0.1.1 f5-tts-1.1.21 fastapi-0.139.2 frozendict-2.4.7 google-api-core-2.32.0 google-auth-2.56.0 google-cloud-core-2.6.0 google-cloud-storage-3.13.0 google-crc32c-1.8.0 google-resumable-media-2.10.0 googleapis-common-protos-1.75.0 gradio-6.20.0 gradio-client-2.5.0 groovy-0.1.2 h11-0.12.0 hf-gradio-0.4.1 hf-xet-1.5.2 huggingface_hub-1.24.0 hydra-core-1.3.4 jmespath-1.1.0 multiprocess-0.70.19 numpy-1.26.4 proto-plus-1.28.1 protobuf-7.35.1 pyarrow-25.0.0 pyasn1-0.6.4 pyasn1-modules-0.4.2 pypinyin-0.55.0 regex-2026.7.10 requests-2.34.2 rich-13.9.4 rjieba-0.2.1 s3transfer-0.19.1 safehttpx-0.1.7 safetensors-0.8.0 sentry-sdk-2.66.0 starlette-1.3.1 tomlkit-0.14.0 torch-einops-utils-0.1.7 torchcodec-0.15.0 transformers-5.14.1 transformers_stream_generator-0.0.5 unidecode-1.4.0 vocos-0.1.0 wandb-0.28.1 x_transformers-2.23.4
+[17:56:12] installed; rendering
+    torch.ops.load_library(core_library_path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\_ops.py", line 1357, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\ctypes\__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+FileNotFoundError: Could not find module 'C:\Users\Davi\loom\video\voice\.venv-f5\Lib\site-packages\torchcodec\libtorchcodec_core6.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "C:\Users\Davi\loom\video\voice\.venv-f5\lib\site-packages\torchcodec\_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\_ops.py", line 1357, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\ctypes\__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+FileNotFoundError: Could not find module 'C:\Users\Davi\loom\video\voice\.venv-f5\Lib\site-packages\torchcodec\libtorchcodec_core5.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "C:\Users\Davi\loom\video\voice\.venv-f5\lib\site-packages\torchcodec\_internally_replaced_utils.py", line 93, in load_torchcodec_shared_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\_ops.py", line 1357, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\Davi\AppData\Local\Programs\Python\Python310\lib\ctypes\__init__.py", line 374, in __init__
+    self._handle = _dlopen(self._name, mode)
+FileNotFoundError: Could not find module 'C:\Users\Davi\loom\video\voice\.venv-f5\Lib\site-packages\torchcodec\libtorchcodec_core4.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+[end of libtorchcodec loading traceback].
+[17:57:08] finished

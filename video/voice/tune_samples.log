@@ -1,0 +1,13 @@
+[18:19:51] nfe48 (nfe=48 cfg=2.0 seed=0)
+WROTE C:\Users\Davi\loom\video\voice\out\START_nfe48.mp3
+   dur=29.016000s
+[18:20:12] nfe64 (nfe=64 cfg=2.0 seed=0)
+WROTE C:\Users\Davi\loom\video\voice\out\START_nfe64.mp3
+   dur=29.016000s
+[18:20:37] nfe64_cfg16 (nfe=64 cfg=1.6 seed=0)
+WROTE C:\Users\Davi\loom\video\voice\out\START_nfe64_cfg16.mp3
+   dur=29.016000s
+[18:21:01] nfe64_cfg16b (nfe=64 cfg=1.6 seed=42)
+WROTE C:\Users\Davi\loom\video\voice\out\START_nfe64_cfg16b.mp3
+   dur=29.016000s
+[18:21:25] tuning matrix done
